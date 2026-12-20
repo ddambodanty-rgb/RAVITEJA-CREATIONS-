@@ -1,383 +1,551 @@
 <!DOCTYPE html>
-<html lang="te" data-theme="dark">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RAVITEJA CREATIONS</title>
-    <style>
-        :root {
-            --bg-gradient: linear-gradient(135deg, #09090d 0%, #1d110a 55%, #12121a 100%);
-            --card-gradient: linear-gradient(145deg, #1f1712 0%, #111118 100%);
-            --btn-gradient: linear-gradient(135deg, #ff5e00 0%, #ff9900 100%);
-            --btn-hover: linear-gradient(135deg, #e05200 0%, #ff7b00 100%);
-            --text-color: #f4f2f0;
-            --muted-text: #b7aca3;
-            --border-color: rgba(255, 136, 0, 0.18);
-            --nav-bg: rgba(15, 12, 11, 0.92);
-            --modal-bg: #141110;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background: var(--bg-gradient); background-attachment: fixed; color: var(--text-color); padding-bottom: 100px; min-height: 100vh; }
-        header { background: linear-gradient(180deg, rgba(28, 16, 9, 0.95) 0%, rgba(10, 10, 14, 0.95) 100%); backdrop-filter: blur(10px); text-align: center; padding: 26px 15px; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--border-color); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55); }
-        .logo { font-size: 26px; font-weight: 800; letter-spacing: 2px; background: linear-gradient(90deg, #ff6200, #ffb700); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .tagline { font-size: 13px; color: var(--muted-text); margin-top: 6px; }
-        .section { display: none; padding: 22px 15px; max-width: 920px; margin: auto; }
-        .section.active { display: block; animation: fadeIn 0.25s ease; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-        .section-title { font-size: 20px; font-weight: 700; margin: 22px 0 14px; padding-left: 12px; border-left: 4px solid #ff6b00; }
-        .card { background: var(--card-gradient); border-radius: 14px; padding: 18px; margin-bottom: 14px; border: 1px solid var(--border-color); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); }
-        .card h3 { font-size: 18px; margin-bottom: 6px; color: #fff; }
-        .card p { font-size: 14px; color: var(--muted-text); margin-bottom: 12px; line-height: 1.5; }
-        .price { font-size: 20px; font-weight: 800; color: #ff9d1c; margin-bottom: 12px; }
-        .pay-btn, .share-btn { display: inline-block; background: var(--btn-gradient); color: #fff; text-decoration: none; padding: 11px 20px; border-radius: 9px; font-size: 14px; font-weight: 700; border: none; cursor: pointer; margin-right: 8px; margin-top: 4px; }
-        .pay-btn:hover { background: var(--btn-hover); }
-        .share-btn { background: linear-gradient(135deg, #1bd741, #128c7e); }
-        .badge { display: inline-block; background: var(--btn-gradient); color: #fff; font-size: 11px; padding: 4px 10px; border-radius: 20px; margin-bottom: 8px; font-weight: 700; }
-        .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-        .filter-btn { background: #1a1512; color: #e6d7cb; border: 1px solid var(--border-color); padding: 8px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; cursor: pointer; }
-        .filter-btn.active { background: var(--btn-gradient); color: #fff; border-color: transparent; }
-        .poster-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
-        .poster-grid img { width: 100%; height: 225px; object-fit: cover; border-radius: 10px; background: #1a1a24; cursor: pointer; border: 1px solid var(--border-color); }
-        .poster-grid img.hidden-item { display: none; }
-        .setting-row { display: flex; justify-content: space-between; align-items: center; padding: 15px; background: var(--card-gradient); border-radius: 12px; border: 1px solid var(--border-color); }
-        .toggle-btn { background: var(--btn-gradient); color: #fff; border: none; padding: 10px 18px; border-radius: 22px; font-size: 14px; font-weight: 700; cursor: pointer; }
-        .faq-card { background: var(--card-gradient); border-radius: 12px; padding: 15px; margin-bottom: 10px; border: 1px solid var(--border-color); }
-        .faq-q { font-weight: 700; color: #ff9d1c; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
-        .faq-a { margin-top: 10px; font-size: 14px; color: var(--muted-text); display: none; line-height: 1.5; }
-        .faq-card.open .faq-a { display: block; }
-        .review-card { font-style: italic; border-left: 3px solid #ff6b00; }
-        .modal { display: none; position: fixed; inset: 0; z-index: 2000; background: rgba(0, 0, 0, 0.88); backdrop-filter: blur(6px); justify-content: center; align-items: center; padding: 18px; }
-        .modal.open { display: flex; }
-        .modal-content { background: var(--modal-bg); padding: 22px; border-radius: 16px; max-width: 480px; width: 100%; text-align: center; border: 1px solid var(--border-color); position: relative; }
-        .modal-content img { width: 100%; max-height: 55vh; object-fit: contain; border-radius: 10px; margin-bottom: 14px; background: #09090d; }
-        .close-btn { position: absolute; top: 10px; right: 16px; font-size: 30px; color: #ccc; background: none; border: none; cursor: pointer; }
-        nav { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); background: var(--nav-bg); backdrop-filter: blur(12px); display: flex; justify-content: space-between; gap: 4px; border-radius: 30px; padding: 8px 10px; border: 1px solid var(--border-color); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65); z-index: 1000; width: 94%; max-width: 540px; }
-        .nav-btn { flex: 1; background: none; border: none; font-size: 12px; font-weight: 700; color: #aaa; cursor: pointer; padding: 9px 6px; border-radius: 20px; white-space: nowrap; }
-        .nav-btn.active-tab { background: var(--btn-gradient); color: #fff; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAVITEJA CREATIONS - Video Editing & Graphic Design</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #f97316;
+      --accent-hover: #ea580c;
+      --border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      background-color: rgba(15, 23, 42, 0.95);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 1px;
+    }
+
+    .brand span {
+      color: var(--text);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .lang-btn {
+      background: var(--card-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .lang-btn:hover {
+      background: var(--border);
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 3.5rem 1.5rem 2.5rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: background 0.2s;
+    }
+
+    .cta-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    /* Section */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+      color: var(--text);
+    }
+
+    /* Filter Buttons */
+    .filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 2rem;
+    }
+
+    .filter-btn {
+      background: var(--card-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.5rem 1.1rem;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* Demo Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card-thumb {
+      width: 100%;
+      height: 170px;
+      background: linear-gradient(135deg, #1e293b, #334155);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      color: var(--muted);
+      cursor: pointer;
+      position: relative;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    .card-body {
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .card-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .card-btn {
+      margin-top: auto;
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 0.45rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .card-btn:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* Pricing Plans */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .plan-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .plan-card.featured {
+      border-color: var(--accent);
+      box-shadow: 0 0 20px rgba(249, 115, 22, 0.15);
+    }
+
+    .plan-name {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .plan-price {
+      font-size: 2rem;
+      font-weight: 800;
+    }
+
+    .plan-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .plan-features li::before {
+      content: "✓ ";
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    .pay-btn {
+      margin-top: auto;
+      display: block;
+      text-align: center;
+      background: var(--accent);
+      color: #fff;
+      padding: 0.7rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .pay-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      max-width: 500px;
+      width: 100%;
+      padding: 1.5rem;
+      position: relative;
+      text-align: center;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 0.75rem;
+      right: 1rem;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .modal-preview {
+      background: #0f172a;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 2.5rem 1rem;
+      margin: 1rem 0;
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 2rem;
+    }
+  </style>
 </head>
 <body>
 
-<header>
-    <div class="logo">RAVITEJA CREATIONS</div>
-    <div class="tagline">Visual Effects • Video Editing • Poster Studio</div>
-</header>
+  <header>
+    <div class="brand">RAVITEJA <span>CREATIONS</span></div>
+    <div class="header-actions">
+      <button class="lang-btn" id="langToggle" onclick="toggleLanguage()">తెలుగు</button>
+    </div>
+  </header>
 
-<section id="home-section" class="section active">
-    <div class="section-title" data-key="homePackages">Popular Packages</div>
-    <div class="card">
-        <h3 data-key="bronzeTitle">Bronze Plan (30-Second Video Edit)</h3>
-        <p data-key="bronzeDesc">హై-క్వాలిటీ రీల్స్, స్టేటస్ మరియు ప్రోమో వీడియో ఎడిటింగ్.</p>
-        <div class="price">₹399</div>
-        <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=400&cu=INR" class="pay-btn" data-key="pay400">Pay ₹400 via PhonePe</a>
-    </div>
-    <div class="card">
-        <span class="badge" data-key="badgePopular">Popular</span>
-        <h3 data-key="silverTitle">Silver Monthly Subscription</h3>
-        <p data-key="silverDesc">నెలవారీ వీడియో ఎడిటింగ్ & పోస్టర్ డిజైన్ ప్యాకేజీ.</p>
-        <div class="price">₹799</div>
-        <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=800&cu=INR" class="pay-btn" data-key="pay800">Pay ₹800 via PhonePe</a>
-    </div>
-    <div class="section-title" data-key="homeDemos">Quick Showcase</div>
-    <div class="card">
-        <h3 data-key="demoCardTitle">CGI / VFX & Cutout Edits</h3>
-        <p data-key="demoCardDesc">మా లేటెస్ట్ డెమో పోస్టర్ గ్యాలరీ చూడటానికి కింది 'Demos' ట్యాబ్ నొక్కండి.</p>
-        <button type="button" class="pay-btn" data-nav="demos-section">Open Demos</button>
-    </div>
-</section>
+  <section class="hero">
+    <h1 id="heroTitle">Professional Video Editing & Graphic Design</h1>
+    <p id="heroDesc">From 30-second reels to 60-minute edits, CGI/VFX, photo cutouts, banners, and CDPs.</p>
+    <a class="cta-btn" id="heroCta" href="https://wa.me/919618326656?text=Hi%20Raviteja%20Creations,%20I%20want%20to%20book%20an%20edit" target="_blank">Book on WhatsApp</a>
+  </section>
 
-<section id="demos-section" class="section">
-    <div class="section-title" data-key="allDemosTitle">All Demo Posters (Click to View & Pay)</div>
-    <div class="filter-bar">
-        <button type="button" class="filter-btn active" data-cat="all">All</button>
-        <button type="button" class="filter-btn" data-cat="poster">Posters</button>
-        <button type="button" class="filter-btn" data-cat="vfx">VFX / Edit</button>
+  <!-- Demos Section -->
+  <section id="demos">
+    <h2 class="section-title" id="demosTitle">Our Demos</h2>
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterDemos('all', this)" id="fAll">All</button>
+      <button class="filter-btn" onclick="filterDemos('video', this)" id="fVideo">Video Edits</button>
+      <button class="filter-btn" onclick="filterDemos('design', this)" id="fDesign">Posters & CDPs</button>
+      <button class="filter-btn" onclick="filterDemos('vfx', this)" id="fVfx">CGI / VFX</button>
     </div>
-    <div class="poster-grid">
-        <img src="https://res.cloudinary.com/pksjgjwv/image/upload/f_auto,q_auto/107215" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-        <img src="https://res.cloudinary.com/pksjgjwv/image/upload/f_auto,q_auto/107054" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-        <img src="https://res.cloudinary.com/pksjgjwv/image/upload/f_auto,q_auto/107424" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-        <img src="https://res.cloudinary.com/pksjgjwv/image/upload/f_auto,q_auto/107425" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-        <img src="https://res.cloudinary.com/pksjgjwv/image/upload/f_auto,q_auto/107427" alt="Demo Edit" loading="lazy" data-cat="vfx" data-price="₹199" data-amount="200">
-        <img src="https://res.cloudinary.com/pksjgjwv/image/upload/f_auto,q_auto/107428" alt="Demo Edit" loading="lazy" data-cat="vfx" data-price="₹199" data-amount="200">
-        <img src="https://res.cloudinary.com/pksjgjwv/image/upload/f_auto,q_auto/107429" alt="Demo Edit" loading="lazy" data-cat="vfx" data-price="₹199" data-amount="200">
-        <img src="https://res.cloudinary.com/pksjgjwv/image/upload/f_auto,q_auto/107430" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-        <img src="https://res.cloudinary.com/pksjgjwv/image/upload/f_auto,q_auto/107431" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-        <img src="https://res.cloudinary.com/pksjgjwv/image/upload/f_auto,q_auto/107434" alt="RAVITEJA CREATIONS work 1" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-        <img src="https://res.cloudinary.com/pksjgjwv/image/upload/f_auto,q_auto/107436" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-        <img src="https://res.cloudinary.com/pksjgjwv/image/upload/f_auto,q_auto/107437" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-        <img src="https://res.cloudinary.com/pksjgjwv/image/upload/f_auto,q_auto/107438" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-        <img src="https://res.cloudinary.com/pksjgjwv/image/upload/f_auto,q_auto/107439" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-        <img src="https://i.ibb.co/9mxVBZMK/IMG-20261008-121707.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-        <img src="https://i.ibb.co/3HqvCvc/IMG-20261008-121555.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-        <img src="https://i.ibb.co/2Y7CHnQz/IMG-20261008-121518.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-        <img src="https://i.ibb.co/XrsQcbMJ/IMG-20261008-121212.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-        <img src="https://i.ibb.co/q3wnhwcN/IMG-20261008-121032.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-        <img src="https://i.ibb.co/8L0hmFjF/IMG-20261007-114641.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-        <img src="https://i.ibb.co/4ZkSCRgM/IMG-20261007-114557.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-        <img src="https://i.ibb.co/Tq8mwstV/IMG-20261007-113938.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-        <img src="https://i.ibb.co/yFfMCjpr/IMG-20260903-011854.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-        <img src="https://i.ibb.co/B2fGrDbH/IMG-20260903-011823.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-        <img src="https://i.ibb.co/p6BK1f8D/IMG-20260903-011758.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-        <img src="https://i.ibb.co/YBBqfFXN/IMG-20260903-011721.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-        <img src="https://i.ibb.co/QF4kQW9j/IMG-20260903-011659.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-        <img src="https://i.ibb.co/9m4YR1b7/IMG-20260903-011632.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-        <img src="https://i.ibb.co/gbYpph30/IMG-20260903-011545.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-        <img src="https://i.ibb.co/GfRThSfx/IMG-20260903-011405.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-        <img src="https://i.ibb.co/WNt8zZx2/IMG-20260903-011223.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-    </div>
-</section>
 
-<section id="packages-section" class="section">
-    <div class="section-title" data-key="allPackagesTitle">Standard Pricing</div>
-    <div class="card">
-        <h3 data-key="pkgBronzeTitle">Bronze Plan</h3>
-        <p data-key="pkgBronzeDesc">30 సెకన్ల వీడియో లేదా పోస్టర్ డిజైన్.</p>
-        <div class="price">₹399</div>
-        <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=400&cu=INR" class="pay-btn" data-key="pay400">Pay ₹400 via PhonePe</a>
-    </div>
-    <div class="card">
-        <span class="badge" data-key="badgePopular">Popular</span>
-        <h3 data-key="pkgSilverTitle">Silver Plan</h3>
-        <p data-key="pkgSilverDesc">నెలవారీ సబ్‌స్క్రిప్షన్ ప్లాన్.</p>
-        <div class="price">₹799</div>
-        <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=800&cu=INR" class="pay-btn" data-key="pay800">Pay ₹800 via PhonePe</a>
-    </div>
-    <div class="card">
-        <h3 data-key="pkgGoldTitle">Gold Plan</h3>
-        <p data-key="pkgGoldDesc">అడ్వాన్స్డ్ వీడియో ఎడిటింగ్ & ప్రీమియం డిజైన్స్.</p>
-        <div class="price">₹1499</div>
-        <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=1500&cu=INR" class="pay-btn" data-key="pay1500">Pay ₹1500 via PhonePe</a>
-    </div>
-</section>
+    <div class="grid" id="demoGrid">
+      <div class="card" data-category="video">
+        <div class="card-thumb" onclick="openModal('30s Reel Edit', 'Fast-paced transitions, beat sync, and color grading for Instagram/WhatsApp.')">
+          <span>▶ 30s Reel Demo Preview</span>
+        </div>
+        <div class="card-body">
+          <div class="card-title">30s Reel Edit</div>
+          <div class="card-desc">Beat-synced short video editing with smooth transitions.</div>
+          <button class="card-btn" onclick="openModal('30s Reel Edit', 'Fast-paced transitions, beat sync, and color grading for Instagram/WhatsApp.')">View Demo</button>
+        </div>
+      </div>
 
-<section id="gallery-section" class="section">
-    <div class="section-title">Happy Clients</div>
-    <div class="card review-card">
-        <p>"రవితేజ గారి ఎడిటింగ్ అద్భుతం! చాలా త్వరగా డెలివరీ చేశారు, క్వాలిటీ నెక్స్ట్ లెవల్."</p>
-        <strong style="color: #ff9d1c;">- క్రియేటర్</strong>
-    </div>
-    <div class="section-title">FAQs</div>
-    <div class="faq-card">
-        <div class="faq-q"><span>ఆర్డర్ చేశాక ఎంత సమయం పడుతుంది?</span><span>+</span></div>
-        <div class="faq-a">సాధారణంగా 24 గంటల్లోపు డెలివరీ చేస్తాం. అర్జంట్ ఆర్డర్లు ప్రయారిటీలో చేసి ఇస్తాము.</div>
-    </div>
-    <div class="faq-card">
-        <div class="faq-q"><span>పేమెంట్ ఎలా చేయాలి?</span><span>+</span></div>
-        <div class="faq-a">ఇచ్చిన PhonePe UPI బటన్ ద్వారా పేమెంట్ చేయవచ్చు. స్క్రీన్ షాట్ మాకు వాట్సాప్‌లో పంపండి.</div>
-    </div>
-</section>
+      <div class="card" data-category="design">
+        <div class="card-thumb" onclick="openModal('Birthday & Event CDP', 'Custom photo cutouts, text effects, and high-res banner layouts.')">
+          <span>🖼️ CDP & Banner Preview</span>
+        </div>
+        <div class="card-body">
+          <div class="card-title">Birthday & Event CDP</div>
+          <div class="card-desc">High-resolution posters, cutouts, and promotional banners.</div>
+          <button class="card-btn" onclick="openModal('Birthday & Event CDP', 'Custom photo cutouts, text effects, and high-res banner layouts.')">View Demo</button>
+        </div>
+      </div>
 
-<section id="settings-section" class="section">
-    <div class="section-title" data-key="appSettingsTitle">Language Preferences</div>
-    <div class="setting-row" style="margin-bottom: 16px;">
-        <strong>Language (భాష)</strong>
-        <button type="button" id="langToggleBtn" class="toggle-btn">English</button>
-    </div>
-    <div class="section-title" data-key="settingsTitle">Direct Contact</div>
-    <div class="card">
-        <h3>RAVITEJA CREATIONS</h3>
-        <p>ప్రొఫెషనల్ వీడియో ఎడిటింగ్ & గ్రాఫిక్ డిజైన్ సర్వీసెస్.</p>
-        <p><strong>Phone / UPI:</strong> 9618326656-2@axl</p>
-        <a href="https://wa.me/919618326656?text=Hi%20Raviteja%20Creations" class="share-btn" target="_blank" rel="noopener">Chat on WhatsApp</a>
-    </div>
-</section>
+      <div class="card" data-category="vfx">
+        <div class="card-thumb" onclick="openModal('CGI / VFX / EFX Demo', 'Special effects, green screen compositing, and motion graphics.')">
+          <span>✨ CGI / VFX Preview</span>
+        </div>
+        <div class="card-body">
+          <div class="card-title">CGI / VFX / EFX</div>
+          <div class="card-desc">Custom visual effects and cinematic motion titles.</div>
+          <button class="card-btn" onclick="openModal('CGI / VFX / EFX Demo', 'Special effects, green screen compositing, and motion graphics.')">View Demo</button>
+        </div>
+      </div>
 
-<div id="posterModal" class="modal">
+      <div class="card" data-category="video">
+        <div class="card-thumb" onclick="openModal('Full Length Video Edit', 'YouTube and event videos from 10 minutes up to 60 minutes.')">
+          <span>🎬 Long Video Preview</span>
+        </div>
+        <div class="card-body">
+          <div class="card-title">Long Video Edit (Up to 60 min)</div>
+          <div class="card-desc">Complete audio cleanup, cuts, titles, and rendering.</div>
+          <button class="card-btn" onclick="openModal('Full Length Video Edit', 'YouTube and event videos from 10 minutes up to 60 minutes.')">View Demo</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section id="plans">
+    <h2 class="section-title" id="plansTitle">Monthly Subscription Plans</h2>
+    <div class="pricing-grid">
+      <div class="plan-card">
+        <div class="plan-name">Bronze Plan</div>
+        <div class="plan-price">₹400</div>
+        <ul class="plan-features">
+          <li>Starter Photo & Short Video Edits</li>
+          <li>Standard Delivery</li>
+          <li>WhatsApp Support</li>
+        </ul>
+        <a class="pay-btn" href="https://wa.me/919618326656?text=I%20want%20to%20pay%20400%20for%20the%20Bronze%20Plan" target="_blank">Order / Pay ₹400</a>
+      </div>
+
+      <div class="plan-card featured">
+        <div class="plan-name">Silver Plan</div>
+        <div class="plan-price">₹1,200</div>
+        <ul class="plan-features">
+          <li>Multiple Reels & Posters</li>
+          <li>Priority Editing Queue</li>
+          <li>Photo Cutouts & Custom Titles</li>
+        </ul>
+        <a class="pay-btn" href="https://wa.me/919618326656?text=I%20want%20to%20pay%201200%20for%20the%20Silver%20Plan" target="_blank">Order / Pay ₹1,200</a>
+      </div>
+
+      <div class="plan-card">
+        <div class="plan-name">Gold Plan</div>
+        <div class="plan-price">₹2,500</div>
+        <ul class="plan-features">
+          <li>Full Video Editing & CGI/VFX</li>
+          <li>Express Delivery</li>
+          <li>Unlimited Minor Revisions</li>
+        </ul>
+        <a class="pay-btn" href="https://wa.me/919618326656?text=I%20want%20to%20pay%202500%20for%20the%20Gold%20Plan" target="_blank">Order / Pay ₹2,500</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal -->
+  <div class="modal" id="demoModal">
     <div class="modal-content">
-        <button type="button" class="close-btn" id="closeModalBtn">&times;</button>
-        <img id="modalPosterImg" src="" alt="Selected Poster">
-        <div id="modalPosterPrice" class="price">Price: ₹...</div>
-        <a id="modalPayBtn" href="#" class="pay-btn">Pay via PhonePe</a>
-        <a id="modalShareBtn" href="#" class="share-btn" target="_blank" rel="noopener">Share on WhatsApp</a>
+      <button class="close-btn" onclick="closeModal()">&times;</button>
+      <h3 id="modalTitle">Demo Title</h3>
+      <div class="modal-preview" id="modalPreview">Preview Placeholder</div>
+      <p id="modalDesc" style="color: var(--muted); margin-bottom: 1rem;"></p>
+      <a class="pay-btn" id="modalWhatsApp" href="https://wa.me/919618326656" target="_blank">Request This Edit on WhatsApp</a>
     </div>
-</div>
+  </div>
 
-<nav>
-    <button type="button" class="nav-btn active-tab" data-target="home-section" data-key="navHome">Home</button>
-    <button type="button" class="nav-btn" data-target="demos-section" data-key="navDemos">Demos</button>
-    <button type="button" class="nav-btn" data-target="packages-section" data-key="navPackages">Plans</button>
-    <button type="button" class="nav-btn" data-target="gallery-section" data-key="navGallery">Reviews</button>
-    <button type="button" class="nav-btn" data-target="settings-section" data-key="navSettings">Contact</button>
-</nav>
+  <footer>
+    <p>&copy; 2026 RAVITEJA CREATIONS | www.ravitejacreations.com | Contact: 9618326656</p>
+  </footer>
 
-<script>
-(function () {
+  <script>
+    let currentLang = 'en';
+
     const translations = {
-        te: {
-            homePackages: "పాపులర్ ప్యాకేజీలు",
-            bronzeTitle: "బ్రోంజ్ ప్లాన్ (30-సెకన్ల వీడియో ఎడిట్)",
-            bronzeDesc: "హై-క్వాలిటీ రీల్స్, స్టేటస్ మరియు ప్రోమో వీడియో ఎడిటింగ్.",
-            badgePopular: "పాపులర్",
-            silverTitle: "సిల్వర్ మంత్లీ సబ్‌స్క్రిప్షన్",
-            silverDesc: "నెలవారీ వీడియో ఎడిటింగ్ & పోస్టర్ డిజైన్ ప్యాకేజీ.",
-            homeDemos: "క్విక్ షోకేస్",
-            demoCardTitle: "CGI / VFX & కటౌట్ ఎడిట్స్",
-            demoCardDesc: "మా లేటెస్ట్ డెమో పోస్టర్ గ్యాలరీ చూడటానికి కింది 'Demos' ట్యాబ్ నొక్కండి.",
-            allDemosTitle: "అన్ని డెమో పోస్టర్లు (చూడటానికి & పే చేయడానికి క్లిక్ చేయండి)",
-            allPackagesTitle: "స్టాండర్డ్ ప్రైసింగ్",
-            pkgBronzeTitle: "బ్రోంజ్ ప్లాన్",
-            pkgBronzeDesc: "30 సెకన్ల వీడియో లేదా పోస్టర్ డిజైన్.",
-            pkgSilverTitle: "సిల్వర్ ప్లాన్",
-            pkgSilverDesc: "నెలవారీ సబ్‌స్క్రిప్షన్ ప్లాన్.",
-            pkgGoldTitle: "గోల్డ్ ప్లాన్",
-            pkgGoldDesc: "అడ్వాన్స్డ్ వీడియో ఎడిటింగ్ & ప్రీమియం డిజైన్స్.",
-            appSettingsTitle: "లాంగ్వేజ్ సెట్టింగ్స్",
-            settingsTitle: "డైరెక్ట్ కాంటాక్ట్",
-            navHome: "హోమ్",
-            navDemos: "డెమోలు",
-            navPackages: "ప్లాన్స్",
-            navGallery: "రివ్యూలు",
-            navSettings: "కాంటాక్ట్",
-            pay400: "PhonePe ద్వారా ₹400 చెల్లించండి",
-            pay800: "PhonePe ద్వారా ₹800 చెల్లించండి",
-            pay1500: "PhonePe ద్వారా ₹1500 చెల్లించండి"
-        },
-        en: {
-            homePackages: "Popular Packages",
-            bronzeTitle: "Bronze Plan (30-Second Video Edit)",
-            bronzeDesc: "High-quality reels, status, and promo video editing.",
-            badgePopular: "Popular",
-            silverTitle: "Silver Monthly Subscription",
-            silverDesc: "Monthly video editing & poster design package.",
-            homeDemos: "Quick Showcase",
-            demoCardTitle: "CGI / VFX & Cutout Edits",
-            demoCardDesc: "Tap 'Demos' below to view our latest poster gallery.",
-            allDemosTitle: "All Demo Posters (Click to View & Pay)",
-            allPackagesTitle: "Standard Pricing",
-            pkgBronzeTitle: "Bronze Plan",
-            pkgBronzeDesc: "30-second video or poster design.",
-            pkgSilverTitle: "Silver Plan",
-            pkgSilverDesc: "Monthly subscription plan.",
-            pkgGoldTitle: "Gold Plan",
-            pkgGoldDesc: "Advanced video editing & premium designs.",
-            appSettingsTitle: "Language Settings",
-            settingsTitle: "Direct Contact",
-            navHome: "Home",
-            navDemos: "Demos",
-            navPackages: "Plans",
-            navGallery: "Reviews",
-            navSettings: "Contact",
-            pay400: "Pay 
-            pay400: "PhonePe ద్వారా ₹400 చెల్లించండి",
-            pay800: "PhonePe ద్వారా ₹800 చెల్లించండి",
-            pay1500: "PhonePe ద్వారా ₹1500 చెల్లించండి"
-        },
-        en: {
-            homePackages: "Popular Packages",
-            bronzeTitle: "Bronze Plan (30-Second Video Edit)",
-            bronzeDesc: "High-quality reels, status, and promo video editing.",
-            badgePopular: "Popular",
-            silverTitle: "Silver Monthly Subscription",
-            silverDesc: "Monthly video editing & poster design package.",
-            homeDemos: "Quick Showcase",
-            demoCardTitle: "CGI / VFX & Cutout Edits",
-            demoCardDesc: "Tap 'Demos' below to view our latest poster gallery.",
-            allDemosTitle: "All Demo Posters (Click to View & Pay)",
-            allPackagesTitle: "Standard Pricing",
-            pkgBronzeTitle: "Bronze Plan",
-            pkgBronzeDesc: "30-second video or poster design.",
-            pkgSilverTitle: "Silver Plan",
-            pkgSilverDesc: "Monthly subscription plan.",
-            pkgGoldTitle: "Gold Plan",
-            pkgGoldDesc: "Advanced video editing & premium designs.",
-            appSettingsTitle: "Language Settings",
-            settingsTitle: "Direct Contact",
-            navHome: "Home",
-            navDemos: "Demos",
-            navPackages: "Plans",
-            navGallery: "Reviews",
-            navSettings: "Contact",
-            pay400: "Pay ₹400 via PhonePe",
-            pay800: "Pay ₹800 via PhonePe",
-            pay1500: "Pay ₹1500 via PhonePe"
-        }
+      en: {
+        langBtn: 'తెలుగు',
+        heroTitle: 'Professional Video Editing & Graphic Design',
+        heroDesc: 'From 30-second reels to 60-minute edits, CGI/VFX, photo cutouts, banners, and CDPs.',
+        heroCta: 'Book on WhatsApp',
+        demosTitle: 'Our Demos',
+        plansTitle: 'Monthly Subscription Plans',
+        fAll: 'All',
+        fVideo: 'Video Edits',
+        fDesign: 'Posters & CDPs',
+        fVfx: 'CGI / VFX'
+      },
+      te: {
+        langBtn: 'English',
+        heroTitle: 'ప్రొఫెషనల్ వీడియో ఎడిటింగ్ & గ్రాఫిక్ డిజైన్',
+        heroDesc: '30 సెకన్ల రీల్స్ నుండి 60 నిమిషాల వీడియో ఎడిట్స్, CGI/VFX, ఫోటో కటౌట్స్, బ్యానర్లు మరియు CDPలు.',
+        heroCta: 'వాట్సాప్‌లో బుక్ చేయండి',
+        demosTitle: 'మా డెమోలు',
+        plansTitle: 'నెలవారీ సబ్‌స్క్రిప్షన్ ప్లాన్‌లు',
+        fAll: 'అన్నీ',
+        fVideo: 'వీడియో ఎడిట్స్',
+        fDesign: 'పోస్టర్స్ & CDPలు',
+        fVfx: 'CGI / VFX'
+      }
     };
 
-    let currentLang = 'te';
-    try { currentLang = localStorage.getItem('rt_lang') || 'te'; } catch (e) {}
-
-    function showSection(sectionId) {
-        document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
-        const activeSec = document.getElementById(sectionId);
-        if (activeSec) activeSec.classList.add('active');
-        document.querySelectorAll('.nav-btn').forEach(btn => {
-            btn.classList.toggle('active-tab', btn.getAttribute('data-target') === sectionId);
-        });
-        window.scrollTo({ top: 0, behavior: 'instant' });
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'te' : 'en';
+      const t = translations[currentLang];
+      document.getElementById('langToggle').innerText = t.langBtn;
+      document.getElementById('heroTitle').innerText = t.heroTitle;
+      document.getElementById('heroDesc').innerText = t.heroDesc;
+      document.getElementById('heroCta').innerText = t.heroCta;
+      document.getElementById('demosTitle').innerText = t.demosTitle;
+      document.getElementById('plansTitle').innerText = t.plansTitle;
+      document.getElementById('fAll').innerText = t.fAll;
+      document.getElementById('fVideo').innerText = t.fVideo;
+      document.getElementById('fDesign').innerText = t.fDesign;
+      document.getElementById('fVfx').innerText = t.fVfx;
     }
 
-    function applyLanguage(lang) {
-        currentLang = lang;
-        document.documentElement.setAttribute('lang', lang);
-        const toggleBtn = document.getElementById('langToggleBtn');
-        if (toggleBtn) toggleBtn.textContent = lang === 'te' ? 'English' : 'తెలుగు';
-        document.querySelectorAll('[data-key]').forEach(el => {
-            const key = el.getAttribute('data-key');
-            if (translations[lang] && translations[lang][key]) el.textContent = translations[lang][key];
-        });
-        try { localStorage.setItem('rt_lang', lang); } catch (e) {}
+    function filterDemos(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const cards = document.querySelectorAll('#demoGrid .card');
+      cards.forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
     }
 
-    document.querySelectorAll('.nav-btn').forEach(btn => {
-        btn.addEventListener('click', () => showSection(btn.getAttribute('data-target')));
-    });
-
-    document.querySelectorAll('[data-nav]').forEach(btn => {
-        btn.addEventListener('click', () => showSection(btn.getAttribute('data-nav')));
-    });
-
-    document.querySelectorAll('.filter-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-            const category = btn.getAttribute('data-cat');
-            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            document.querySelectorAll('.poster-grid img').forEach(img => {
-                img.classList.toggle('hidden-item', category !== 'all' && img.getAttribute('data-cat') !== category);
-            });
-        });
-    });
-
-    const modal = document.getElementById('posterModal');
-    const closeModalBtn = document.getElementById('closeModalBtn');
-    const modalPosterImg = document.getElementById('modalPosterImg');
-    const modalPosterPrice = document.getElementById('modalPosterPrice');
-    const modalPayBtn = document.getElementById('modalPayBtn');
-    const modalShareBtn = document.getElementById('modalShareBtn');
-
-    document.querySelectorAll('.poster-grid img').forEach(img => {
-        img.addEventListener('click', () => {
-            const price = img.getAttribute('data-price') || '₹499';
-            const amount = img.getAttribute('data-amount') || '499';
-            if (modalPosterImg) modalPosterImg.src = img.src;
-            if (modalPosterPrice) modalPosterPrice.textContent = 'Price: ' + price;
-            if (modalPayBtn) modalPayBtn.href = `upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=${amount}&cu=INR`;
-            const msg = currentLang === 'te'
-                ? 'ఈ డిజైన్ నచ్చింది, దీనిపై వివరాలు కావాలి: '
-                : 'I liked this design, please share details: ';
-            if (modalShareBtn) modalShareBtn.href = `https://wa.me/919618326656?text=${encodeURIComponent(msg + img.src)}`;
-            if (modal) modal.classList.add('open');
-        });
-    });
-
-    if (closeModalBtn && modal) {
-        closeModalBtn.addEventListener('click', () => modal.classList.remove('open'));
-        modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+    function openModal(title, desc) {
+      document.getElementById('modalTitle').innerText = title;
+      document.getElementById('modalDesc').innerText = desc;
+      document.getElementById('modalPreview').innerText = title + ' - Sample';
+      document.getElementById('modalWhatsApp').href =
+        'https://wa.me/919618326656?text=' + encodeURIComponent('Hi Raviteja Creations, I want to know more about: ' + title);
+      document.getElementById('demoModal').classList.add('open');
     }
 
-    document.querySelectorAll('.faq-q').forEach(q => {
-        q.addEventListener('click', () => q.parentElement.classList.toggle('open'));
-    });
-
-    const langToggleBtn = document.getElementById('langToggleBtn');
-    if (langToggleBtn) {
-        langToggleBtn.addEventListener('click', () => {
-            applyLanguage(currentLang === 'te' ? 'en' : 'te');
-        });
+    function closeModal() {
+      document.getElementById('demoModal').classList.remove('open');
     }
 
-    applyLanguage(currentLang);
-})();
-</script>
+    window.onclick = function(event) {
+      const modal = document.getElementById('demoModal');
+      if (event.target === modal) {
+        closeModal();
+      }
+    };
+  </script>
 </body>
 </html>
