@@ -40,6 +40,10 @@
         .poster-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
         .poster-grid img { width: 100%; height: 225px; object-fit: cover; border-radius: 10px; background: #1a1a24; cursor: pointer; border: 1px solid var(--border-color); }
         .poster-grid img.hidden-item { display: none; }
+        .video-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+        .video-card { width: 100%; max-width: 560px; background: var(--card-gradient); border: 1px solid var(--border-color); padding: 14px; border-radius: 14px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); }
+        .video-card video { width: 100%; height: auto; aspect-ratio: 16/9; border-radius: 8px; background: #000; display: block; }
+        .video-title { margin-top: 10px; font-size: 16px; color: #ff9d1c; font-weight: 700; text-align: center; }
         .setting-row { display: flex; justify-content: space-between; align-items: center; padding: 15px; background: var(--card-gradient); border-radius: 12px; border: 1px solid var(--border-color); }
         .toggle-btn { background: var(--btn-gradient); color: #fff; border: none; padding: 10px 18px; border-radius: 22px; font-size: 14px; font-weight: 700; cursor: pointer; }
         .faq-card { background: var(--card-gradient); border-radius: 12px; padding: 15px; margin-bottom: 10px; border: 1px solid var(--border-color); }
@@ -52,21 +56,18 @@
         .modal-content { background: var(--modal-bg); padding: 22px; border-radius: 16px; max-width: 480px; width: 100%; text-align: center; border: 1px solid var(--border-color); position: relative; }
         .modal-content img { width: 100%; max-height: 55vh; object-fit: contain; border-radius: 10px; margin-bottom: 14px; background: #09090d; }
         .close-btn { position: absolute; top: 10px; right: 16px; font-size: 30px; color: #ccc; background: none; border: none; cursor: pointer; }
-        nav { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); background: var(--nav-bg); backdrop-filter: blur(12px); display: flex; justify-content: space-between; gap: 4px; border-radius: 30px; padding: 8px 10px; border: 1px solid var(--border-color); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65); z-index: 1000; width: 94%; max-width: 540px; }
-        .nav-btn { flex: 1; background: none; border: none; font-size: 12px; font-weight: 700; color: #aaa; cursor: pointer; padding: 9px 6px; border-radius: 20px; white-space: nowrap; }
+        nav { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); background: var(--nav-bg); backdrop-filter: blur(12px); display: flex; justify-content: space-between; gap: 4px; border-radius: 30px; padding: 8px 10px; border: 1px solid var(--border-color); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65); z-index: 1000; width: 96%; max-width: 580px; }
+        .nav-btn { flex: 1; background: none; border: none; font-size: 11px; font-weight: 700; color: #aaa; cursor: pointer; padding: 9px 4px; border-radius: 20px; white-space: nowrap; }
         .nav-btn.active-tab { background: var(--btn-gradient); color: #fff; }
     </style>
 </head>
 <body>
 
 <header>
-    <div class="logo" style="display: flex; flex-direction: column; align-items: center; gap: 10px;">
-  <img src="https://i.ibb.co/Y4Ws3GKK/IMG-20261216-230553.png" alt="logo" style="width: 40px; height: 40px; object-fit: cover;">
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+        <img src="https://i.ibb.co/Y4Ws3GKK/IMG-20261216-230553.png" alt="RAVITEJA CREATIONS logo" style="width: 44px; height: 44px; object-fit: cover; border-radius: 8px;">
+        <div class="logo">RAVITEJA CREATIONS</div>
     </div>
-    
-</div>
-    
-    <div class="logo">RAVITEJA CREATIONS</div>
     <div class="tagline">Visual Effects • Video Editing • Poster Studio</div>
 </header>
 
@@ -76,37 +77,48 @@
         <h3 data-key="bronzeTitle">Bronze Plan (30-Second Video Edit)</h3>
         <p data-key="bronzeDesc">హై-క్వాలిటీ రీల్స్, స్టేటస్ మరియు ప్రోమో వీడియో ఎడిటింగ్.</p>
         <div class="price">₹399</div>
-        <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=400&cu=INR" class="pay-btn" data-key="pay400">Pay ₹400 via PhonePe</a>
+        <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=399&cu=INR" class="pay-btn" data-key="pay399">Pay ₹399 via PhonePe</a>
     </div>
     <div class="card">
         <span class="badge" data-key="badgePopular">Popular</span>
         <h3 data-key="silverTitle">Silver Monthly Subscription</h3>
         <p data-key="silverDesc">నెలవారీ వీడియో ఎడిటింగ్ & పోస్టర్ డిజైన్ ప్యాకేజీ.</p>
         <div class="price">₹799</div>
-        <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=800&cu=INR" class="pay-btn" data-key="pay800">Pay ₹800 via PhonePe</a>
-        
-    </div> 
-    <div class=" card">
-    <h3>Gold Plan</h3>
-    <p>అడ్వాన్స్‌డ్ వీడియో ఎడిటింగ్ & ప్రీమియం డిజైన్స్.</p>
-    <div class="price">₹1199</div>
-    <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=1199&cu=INR" class="pay-btn">Pay ₹1199 via PhonePe</a>
-</div>
-
-<div class="card">
-    <span class="badge">VIP</span>
-    <h3>Diamond Plan</h3>
-    <p>పూర్తి స్థాయి కమర్షియల్ వీడియోలు & అపరిమితమైన సర్వీస్.</p>
-    <div class="price">₹2499</div>
-    <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=2499&cu=INR" class="pay-btn">Pay ₹2499 via PhonePe</a>
-</div>
-        
+        <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=799&cu=INR" class="pay-btn" data-key="pay799">Pay ₹799 via PhonePe</a>
     </div>
+    <div class="card">
+        <h3 data-key="pkgGoldTitle">Gold Plan</h3>
+        <p data-key="pkgGoldDesc">అడ్వాన్స్‌డ్ వీడియో ఎడిటింగ్ & ప్రీమియం డిజైన్స్.</p>
+        <div class="price">₹1199</div>
+        <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=1199&cu=INR" class="pay-btn" data-key="pay1199">Pay ₹1199 via PhonePe</a>
+    </div>
+    <div class="card">
+        <span class="badge">VIP</span>
+        <h3 data-key="pkgDiamondTitle">Diamond Plan</h3>
+        <p data-key="pkgDiamondDesc">పూర్తి స్థాయి కమర్షియల్ వీడియోలు & అపరిమితమైన సర్వీస్.</p>
+        <div class="price">₹2499</div>
+        <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=2499&cu=INR" class="pay-btn" data-key="pay2499">Pay ₹2499 via PhonePe</a>
+    </div>
+
     <div class="section-title" data-key="homeDemos">Quick Showcase</div>
     <div class="card">
         <h3 data-key="demoCardTitle">CGI / VFX & Cutout Edits</h3>
-        <p data-key="demoCardDesc">మా లేటెస్ట్ డెమో పోస్టర్ గ్యాలరీ చూడటానికి కింది 'Demos' ట్యాబ్ నొక్కండి.</p>
-        <button type="button" class="pay-btn" data-nav="demos-section">Open Demos</button>
+        <p data-key="demoCardDesc">మా లేటెస్ట్ డెమో పోస్టర్ గ్యాలరీ మరియు వీడియోలు చూడటానికి కింది ట్యాబ్స్ నొక్కండి.</p>
+        <button type="button" class="pay-btn" data-nav="demos-section" data-key="openDemosBtn">Open Demos</button>
+        <button type="button" class="pay-btn" data-nav="videos-section" data-key="openVideosBtn">Watch Videos</button>
+    </div>
+</section>
+
+<section id="videos-section" class="section">
+    <div class="section-title" data-key="allVideosTitle">Video Demos</div>
+    <div class="video-grid">
+        <div class="video-card">
+            <video controls playsinline preload="metadata">
+                <source src="https://raw.githubusercontent.com/ddambodanty-rgb/RAVITEJA-CREATIONS-/27350e0d3a93d60e51c7187d0d1af24848a71aea/1795424670138.mp4" type="video/mp4">
+                మీ బ్రౌజర్ ఈ వీడియోను సపోర్ట్ చేయడం లేదు.
+            </video>
+            <div class="video-title">RAVITEJA CREATIONS - Video Edit</div>
+        </div>
     </div>
 </section>
 
@@ -119,93 +131,93 @@
         <button type="button" class="filter-btn" data-cat="Photo frame">Photo frame</button>
     </div>
     <div class="poster-grid">
-        <img src="https://res.cloudinary.com/pksjgjwv/image/upload/f_auto,q_auto/107215" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-        <img src="https://res.cloudinary.com/pksjgjwv/image/upload/f_auto,q_auto/107054" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-        <img src="https://res.cloudinary.com/pksjgjwv/image/upload/f_auto,q_auto/107424" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-        <img src="https://res.cloudinary.com/pksjgjwv/image/upload/f_auto,q_auto/107425" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-        <img src="https://res.cloudinary.com/pksjgjwv/image/upload/f_auto,q_auto/107427" alt="Demo Edit" loading="lazy" data-cat="vfx" data-price="₹199" data-amount="200">
-        <img src="https://res.cloudinary.com/pksjgjwv/image/upload/f_auto,q_auto/107428" alt="Demo Edit" loading="lazy" data-cat="vfx" data-price="₹199" data-amount="200">
-        <img src="https://res.cloudinary.com/pksjgjwv/image/upload/f_auto,q_auto/107429" alt="Demo Edit" loading="lazy" data-cat="vfx" data-price="₹199" data-amount="200">
-        <img src="https://res.cloudinary.com/pksjgjwv/image/upload/f_auto,q_auto/107430" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-        <img src="https://res.cloudinary.com/pksjgjwv/image/upload/f_auto,q_auto/107431" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-        <img src="https://res.cloudinary.com/pksjgjwv/image/upload/f_auto,q_auto/107434" alt="RAVITEJA CREATIONS work 1" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-        <img src="https://res.cloudinary.com/pksjgjwv/image/upload/f_auto,q_auto/107436" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-        <img src="https://res.cloudinary.com/pksjgjwv/image/upload/f_auto,q_auto/107437" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-        <img src="https://res.cloudinary.com/pksjgjwv/image/upload/f_auto,q_auto/107438" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-        <img src="https://res.cloudinary.com/pksjgjwv/image/upload/f_auto,q_auto/107439" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-        <img src="https://i.ibb.co/9mxVBZMK/IMG-20261008-121707.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-        <img src="https://i.ibb.co/3HqvCvc/IMG-20261008-121555.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-        <img src="https://i.ibb.co/2Y7CHnQz/IMG-20261008-121518.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-        <img src="https://i.ibb.co/XrsQcbMJ/IMG-20261008-121212.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-        <img src="https://i.ibb.co/q3wnhwcN/IMG-20261008-121032.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-        <img src="https://i.ibb.co/8L0hmFjF/IMG-20261007-114641.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-        <img src="https://i.ibb.co/4ZkSCRgM/IMG-20261007-114557.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-        <img src="https://i.ibb.co/Tq8mwstV/IMG-20261007-113938.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-        <img src="https://i.ibb.co/yFfMCjpr/IMG-20260903-011854.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-        <img src="https://i.ibb.co/B2fGrDbH/IMG-20260903-011823.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-        <img src="https://i.ibb.co/p6BK1f8D/IMG-20260903-011758.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-        <img src="https://i.ibb.co/YBBqfFXN/IMG-20260903-011721.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-        <img src="https://i.ibb.co/QF4kQW9j/IMG-20260903-011659.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-        <img src="https://i.ibb.co/9m4YR1b7/IMG-20260903-011632.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-        <img src="https://i.ibb.co/gbYpph30/IMG-20260903-011545.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-        <img src="https://i.ibb.co/GfRThSfx/IMG-20260903-011405.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-        <img src="https://i.ibb.co/WNt8zZx2/IMG-20260903-011223.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-        <img src="https://i.ibb.co/HRfg5M7/IMG-20261008-121116.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-<img src="https://i.ibb.co/mF9KGPDN/IMG-20260903-011157.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-<img src="https://i.ibb.co/1tbrzpxF/IMG-20260903-011139.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-<img src="https://i.ibb.co/bg6FC4Dq/IMG-20260903-011100.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-<img src="https://i.ibb.co/sdtnsnnN/IMG-20260903-011039.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-<img src="https://i.ibb.co/jkx0nyv8/IMG-20260903-010944.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-<img src="https://i.ibb.co/KzKkS1ks/IMG-20260903-010911.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-<img src="https://i.ibb.co/HDbd5PDD/IMG-20260903-010842.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-<img src="https://i.ibb.co/gMZw5y2R/IMG-20260903-010803.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-<img src="https://i.ibb.co/gZwqFZsV/IMG-20260903-010747.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-<img src="https://i.ibb.co/tMyKK35G/IMG-20260903-010621.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-<img src="https://i.ibb.co/d4rsVwWT/IMG-20260903-010554.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-<img src="https://i.ibb.co/nHQJ1j2/IMG-20260903-010536.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-<img src="https://i.ibb.co/XrJBvwX1/IMG-20260903-010523.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-<img src="https://i.ibb.co/pv8Mkt0Q/IMG-20260903-010507.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-<img src="https://i.ibb.co/JjPmts9R/IMG-20260903-010444.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-<img src="https://i.ibb.co/JYVj3jN/IMG-20260903-010420.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-<img src="https://i.ibb.co/4RP92R0b/IMG-20260903-010402.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-<img src="https://i.ibb.co/wFZVfkmW/IMG-20260903-010331.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-<img src="https://i.ibb.co/TMw9M3xF/IMG-20260903-010308.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-<img src="https://i.ibb.co/fYpPvtDt/IMG-20260902-172339.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-<img src="https://i.ibb.co/zWrQr0qh/IMG-20260902-172227.jpg" alt="Demo Poster" loading="lazy" data-cat="Photo frame" data-price="₹199" data-amount="200">
-<img src="https://i.ibb.co/7JYD57Ht/IMG-20260902-172154.jpg" alt="Demo Poster" loading="lazy" data-cat="Photo frame" data-price="₹199" data-amount="200">
-<img src="https://i.ibb.co/1GzfGh8w/IMG-20260902-172141.jpg" alt="Demo Poster" loading="lazy" data-cat="Photo frame" data-price="₹199" data-amount="200">
-<img src="https://i.ibb.co/YF6TFVVK/IMG-20260902-172116.jpg" alt="Demo Poster" loading="lazy" data-cat="Photo frame" data-price="₹199" data-amount="200">
-</div>      
+        <img src="https://res.cloudinary.com/pksjgjwv/image/upload/f_auto,q_auto/107215" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="199">
+        <img src="https://res.cloudinary.com/pksjgjwv/image/upload/f_auto,q_auto/107054" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="199">
+        <img src="https://res.cloudinary.com/pksjgjwv/image/upload/f_auto,q_auto/107424" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="199">
+        <img src="https://res.cloudinary.com/pksjgjwv/image/upload/f_auto,q_auto/107425" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="199">
+        <img src="https://res.cloudinary.com/pksjgjwv/image/upload/f_auto,q_auto/107427" alt="Demo Edit" loading="lazy" data-cat="vfx" data-price="₹199" data-amount="199">
+        <img src="https://res.cloudinary.com/pksjgjwv/image/upload/f_auto,q_auto/107428" alt="Demo Edit" loading="lazy" data-cat="vfx" data-price="₹199" data-amount="199">
+        <img src="https://res.cloudinary.com/pksjgjwv/image/upload/f_auto,q_auto/107429" alt="Demo Edit" loading="lazy" data-cat="vfx" data-price="₹199" data-amount="199">
+        <img src="https://res.cloudinary.com/pksjgjwv/image/upload/f_auto,q_auto/107430" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="199">
+        <img src="https://res.cloudinary.com/pksjgjwv/image/upload/f_auto,q_auto/107431" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="199">
+        <img src="https://res.cloudinary.com/pksjgjwv/image/upload/f_auto,q_auto/107434" alt="RAVITEJA CREATIONS work 1" loading="lazy" data-cat="poster" data-price="₹199" data-amount="199">
+        <img src="https://res.cloudinary.com/pksjgjwv/image/upload/f_auto,q_auto/107436" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="199">
+        <img src="https://res.cloudinary.com/pksjgjwv/image/upload/f_auto,q_auto/107437" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="199">
+        <img src="https://res.cloudinary.com/pksjgjwv/image/upload/f_auto,q_auto/107438" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="199">
+        <img src="https://res.cloudinary.com/pksjgjwv/image/upload/f_auto,q_auto/107439" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="199">
+        <img src="https://i.ibb.co/9mxVBZMK/IMG-20261008-121707.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="199">
+        <img src="https://i.ibb.co/3HqvCvc/IMG-20261008-121555.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="199">
+        <img src="https://i.ibb.co/2Y7CHnQz/IMG-20261008-121518.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="199">
+        <img src="https://i.ibb.co/XrsQcbMJ/IMG-20261008-121212.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="199">
+        <img src="https://i.ibb.co/q3wnhwcN/IMG-20261008-121032.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="199">
+        <img src="https://i.ibb.co/8L0hmFjF/IMG-20261007-114641.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="199">
+        <img src="https://i.ibb.co/4ZkSCRgM/IMG-20261007-114557.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="199">
+        <img src="https://i.ibb.co/Tq8mwstV/IMG-20261007-113938.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="199">
+        <img src="https://i.ibb.co/yFfMCjpr/IMG-20260903-011854.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="199">
+        <img src="https://i.ibb.co/B2fGrDbH/IMG-20260903-011823.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="199">
+        <img src="https://i.ibb.co/p6BK1f8D/IMG-20260903-011758.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="199">
+        <img src="https://i.ibb.co/YBBqfFXN/IMG-20260903-011721.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="199">
+        <img src="https://i.ibb.co/QF4kQW9j/IMG-20260903-011659.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="199">
+        <img src="https://i.ibb.co/9m4YR1b7/IMG-20260903-011632.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="199">
+        <img src="https://i.ibb.co/gbYpph30/IMG-20260903-011545.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="199">
+        <img src="https://i.ibb.co/GfRThSfx/IMG-20260903-011405.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="199">
+        <img src="https://i.ibb.co/WNt8zZx2/IMG-20260903-011223.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="199">
+        <img src="https://i.ibb.co/HRfg5M7/IMG-20261008-121116.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="199">
+        <img src="https://i.ibb.co/mF9KGPDN/IMG-20260903-011157.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="199">
+        <img src="https://i.ibb.co/1tbrzpxF/IMG-20260903-011139.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="199">
+        <img src="https://i.ibb.co/bg6FC4Dq/IMG-20260903-011100.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="199">
+        <img src="https://i.ibb.co/sdtnsnnN/IMG-20260903-011039.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="199">
+        <img src="https://i.ibb.co/jkx0nyv8/IMG-20260903-010944.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="199">
+        <img src="https://i.ibb.co/KzKkS1ks/IMG-20260903-010911.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="199">
+        <img src="https://i.ibb.co/HDbd5PDD/IMG-20260903-010842.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="199">
+        <img src="https://i.ibb.co/gMZw5y2R/IMG-20260903-010803.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="199">
+        <img src="https://i.ibb.co/gZwqFZsV/IMG-20260903-010747.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="199">
+        <img src="https://i.ibb.co/tMyKK35G/IMG-20260903-010621.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="199">
+        <img src="https://i.ibb.co/d4rsVwWT/IMG-20260903-010554.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="199">
+        <img src="https://i.ibb.co/nHQJ1j2/IMG-20260903-010536.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="199">
+        <img src="https://i.ibb.co/XrJBvwX1/IMG-20260903-010523.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="199">
+        <img src="https://i.ibb.co/pv8Mkt0Q/IMG-20260903-010507.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="199">
+        <img src="https://i.ibb.co/JjPmts9R/IMG-20260903-010444.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="199">
+        <img src="https://i.ibb.co/JYVj3jN/IMG-20260903-010420.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="199">
+        <img src="https://i.ibb.co/4RP92R0b/IMG-20260903-010402.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="199">
+        <img src="https://i.ibb.co/wFZVfkmW/IMG-20260903-010331.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="199">
+        <img src="https://i.ibb.co/TMw9M3xF/IMG-20260903-010308.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="199">
+        <img src="https://i.ibb.co/fYpPvtDt/IMG-20260902-172339.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="199">
+        <img src="https://i.ibb.co/zWrQr0qh/IMG-20260902-172227.jpg" alt="Demo Poster" loading="lazy" data-cat="Photo frame" data-price="₹199" data-amount="199">
+        <img src="https://i.ibb.co/7JYD57Ht/IMG-20260902-172154.jpg" alt="Demo Poster" loading="lazy" data-cat="Photo frame" data-price="₹199" data-amount="199">
+        <img src="https://i.ibb.co/1GzfGh8w/IMG-20260902-172141.jpg" alt="Demo Poster" loading="lazy" data-cat="Photo frame" data-price="₹199" data-amount="199">
+        <img src="https://i.ibb.co/YF6TFVVK/IMG-20260902-172116.jpg" alt="Demo Poster" loading="lazy" data-cat="Photo frame" data-price="₹199" data-amount="199">
+    </div>
+</section>
 
- 
 <section id="packages-section" class="section">
     <div class="section-title" data-key="allPackagesTitle">Standard Pricing</div>
     <div class="card">
         <h3 data-key="pkgBronzeTitle">Bronze Plan</h3>
-        <p data-key="pkgBronzeDesc">30 సెకన్ల వీడియో లేదా పోస్టర్ డిజైన్.</p>
+         <p data-key="pkgBronzeDesc">30 సెకన్ల వీడియో లేదా పోస్టర్ డిజైన్.</p>
         <div class="price">₹399</div>
-        <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=400&cu=INR" class="pay-btn" data-key="pay400">Pay ₹400 via PhonePe</a>
+        <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=399&cu=INR" class="pay-btn" data-key="pay399">Pay ₹399 via PhonePe</a>
     </div>
     <div class="card">
         <span class="badge" data-key="badgePopular">Popular</span>
         <h3 data-key="pkgSilverTitle">Silver Plan</h3>
         <p data-key="pkgSilverDesc">నెలవారీ సబ్‌స్క్రిప్షన్ ప్లాన్.</p>
         <div class="price">₹799</div>
-        <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=800&cu=INR" class="pay-btn" data-key="pay800">Pay ₹800 via PhonePe</a>
+        <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=799&cu=INR" class="pay-btn" data-key="pay799">Pay ₹799 via PhonePe</a>
     </div>
     <div class="card">
         <h3 data-key="pkgGoldTitle">Gold Plan</h3>
         <p data-key="pkgGoldDesc">అడ్వాన్స్డ్ వీడియో ఎడిటింగ్ & ప్రీమియం డిజైన్స్.</p>
         <div class="price">₹1499</div>
-        <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=1500&cu=INR" class="pay-btn" data-key="pay1500">Pay ₹1500 via PhonePe</a>
+        <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=1499&cu=INR" class="pay-btn" data-key="pay1499">Pay ₹1499 via PhonePe</a>
     </div>
-<div class="card">
-    <span class="badge">VIP</span>
-    <h3>Diamond Plan</h3>
-    <p>పూర్తి స్థాయి కమర్షియల్ వీడియోలు & అపరిమితమైన సర్వీస్.</p>
-    <div class="price">₹2499</div>
-    <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=2499&cu=INR" class="pay-btn">Pay ₹2499 via PhonePe</a>
-</div>
+    <div class="card">
+        <span class="badge">VIP</span>
+        <h3 data-key="pkgDiamondTitle">Diamond Plan</h3>
+        <p data-key="pkgDiamondDesc">పూర్తి స్థాయి కమర్షియల్ వీడియోలు & అపరిమితమైన సర్వీస్.</p>
+        <div class="price">₹2499</div>
+        <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=2499&cu=INR" class="pay-btn" data-key="pay2499">Pay ₹2499 via PhonePe</a>
+    </div>
 </section>
 
 <section id="gallery-section" class="section">
@@ -252,6 +264,7 @@
 
 <nav>
     <button type="button" class="nav-btn active-tab" data-target="home-section" data-key="navHome">Home</button>
+    <button type="button" class="nav-btn" data-target="videos-section" data-key="navVideos">Videos</button>
     <button type="button" class="nav-btn" data-target="demos-section" data-key="navDemos">Demos</button>
     <button type="button" class="nav-btn" data-target="packages-section" data-key="navPackages">Plans</button>
     <button type="button" class="nav-btn" data-target="gallery-section" data-key="navGallery">Reviews</button>
@@ -270,7 +283,10 @@
             silverDesc: "నెలవారీ వీడియో ఎడిటింగ్ & పోస్టర్ డిజైన్ ప్యాకేజీ.",
             homeDemos: "క్విక్ షోకేస్",
             demoCardTitle: "CGI / VFX & కటౌట్ ఎడిట్స్",
-            demoCardDesc: "మా లేటెస్ట్ డెమో పోస్టర్ గ్యాలరీ చూడటానికి కింది 'Demos' ట్యాబ్ నొక్కండి.",
+            demoCardDesc: "మా లేటెస్ట్ డెమో పోస్టర్ గ్యాలరీ మరియు వీడియోలు చూడటానికి కింది ట్యాబ్స్ నొక్కండి.",
+            openDemosBtn: "డెమోలు చూడండి",
+            openVideosBtn: "వీడియోలు చూడండి",
+            allVideosTitle: "వీడియో డెమోలు",
             allDemosTitle: "అన్ని డెమో పోస్టర్లు (చూడటానికి & పే చేయడానికి క్లిక్ చేయండి)",
             allPackagesTitle: "స్టాండర్డ్ ప్రైసింగ్",
             pkgBronzeTitle: "బ్రోంజ్ ప్లాన్",
@@ -279,16 +295,21 @@
             pkgSilverDesc: "నెలవారీ సబ్‌స్క్రిప్షన్ ప్లాన్.",
             pkgGoldTitle: "గోల్డ్ ప్లాన్",
             pkgGoldDesc: "అడ్వాన్స్డ్ వీడియో ఎడిటింగ్ & ప్రీమియం డిజైన్స్.",
+            pkgDiamondTitle: "డైమండ్ ప్లాన్",
+            pkgDiamondDesc: "పూర్తి స్థాయి కమర్షియల్ వీడియోలు & అపరిమితమైన సర్వీస్.",
             appSettingsTitle: "లాంగ్వేజ్ సెట్టింగ్స్",
             settingsTitle: "డైరెక్ట్ కాంటాక్ట్",
             navHome: "హోమ్",
+            navVideos: "వీడియోలు",
             navDemos: "డెమోలు",
             navPackages: "ప్లాన్స్",
             navGallery: "రివ్యూలు",
             navSettings: "కాంటాక్ట్",
-            pay400: "PhonePe ద్వారా ₹400 చెల్లించండి",
-            pay800: "PhonePe ద్వారా ₹800 చెల్లించండి",
-            pay1500: "PhonePe ద్వారా ₹1500 చెల్లించండి"
+            pay399: "PhonePe ద్వారా ₹399 చెల్లించండి",
+            pay799: "PhonePe ద్వారా ₹799 చెల్లించండి",
+            pay1199: "PhonePe ద్వారా ₹1199 చెల్లించండి",
+            pay1499: "PhonePe ద్వారా ₹1499 చెల్లించండి",
+            pay2499: "PhonePe ద్వారా ₹2499 చెల్లించండి"
         },
         en: {
             homePackages: "Popular Packages",
@@ -299,7 +320,10 @@
             silverDesc: "Monthly video editing & poster design package.",
             homeDemos: "Quick Showcase",
             demoCardTitle: "CGI / VFX & Cutout Edits",
-            demoCardDesc: "Tap 'Demos' below to view our latest poster gallery.",
+            demoCardDesc: "Tap the tabs below to view our latest poster gallery and videos.",
+            openDemosBtn: "Open Demos",
+            openVideosBtn: "Watch Videos",
+            allVideosTitle: "Video Demos",
             allDemosTitle: "All Demo Posters (Click to View & Pay)",
             allPackagesTitle: "Standard Pricing",
             pkgBronzeTitle: "Bronze Plan",
@@ -308,16 +332,21 @@
             pkgSilverDesc: "Monthly subscription plan.",
             pkgGoldTitle: "Gold Plan",
             pkgGoldDesc: "Advanced video editing & premium designs.",
+            pkgDiamondTitle: "Diamond Plan",
+            pkgDiamondDesc: "Full-scale commercial videos & unlimited service.",
             appSettingsTitle: "Language Settings",
             settingsTitle: "Direct Contact",
             navHome: "Home",
+            navVideos: "Videos",
             navDemos: "Demos",
             navPackages: "Plans",
             navGallery: "Reviews",
             navSettings: "Contact",
-            pay400: "Pay ₹400 via PhonePe",
-            pay800: "Pay ₹800 via PhonePe",
-            pay1500: "Pay ₹1500 via PhonePe"
+            pay399: "Pay ₹399 via PhonePe",
+            pay799: "Pay ₹799 via PhonePe",
+            pay1199: "Pay ₹1199 via PhonePe",
+            pay1499: "Pay ₹1499 via PhonePe",
+            pay2499: "Pay ₹2499 via PhonePe"
         }
     };
 
@@ -407,4 +436,4 @@
 })();
 </script>
 </body>
-</html>
+</html>  
