@@ -177,20 +177,47 @@
         }
 
         /* డెస్క్‌టాప్ వ్యూ (1024px మరియు అంతకంటే పెద్ద స్క్రీన్): స్క్రోలింగ్ లేకుండా ఒక వరుసలో 5 వీడియోలు */
-        @media (min-width: 1024px) {
-            #videos-section {
-                max-width: 96%;
-            }
-            .video-grid {
-                display: grid;
-                grid-template-columns: repeat(5, 1fr);
-                gap: 16px;
-                align-items: stretch;
-            }
-            .video-card {
-                width: 100%;
-                max-width: 100%;
-            }
+        /* వీడియో మరియు YouTube Shorts (iframe) రెండూ 9:16 నిలువుగా కనిపించడానికి */
+.video-card video,
+.video-card iframe {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 9/16;
+    object-fit: cover;
+    border-radius: 8px;
+    background: #000;
+    display: block;
+    border: none;
+}
+
+/* డెస్క్‌టాప్ వ్యూ (1024px+): 5 వీడియోలు ఒకే వరుసలో నిండుగా */
+@media (min-width: 1024px) {
+    #videos-section {
+        max-width: 96%;
+    }
+    .video-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 16px;
+        align-items: stretch;
+    }
+    .video-card {
+        width: 100%;
+        max-width: 100%;
+    }
+}
+
+/* మోడల్ (Popup) లో పోస్టర్ ఇమేజ్ క్రాప్ అవ్వకుండా సరిగ్గా కనిపించడానికి */
+.modal-content img {
+    width: 100%;
+    max-height: 60vh;
+    object-fit: contain;
+    border-radius: 10px;
+    margin-bottom: 14px;
+    background: #09090d;
+    display: block;
+}
+        
         }
 
         .setting-row { display: flex; justify-content: space-between; align-items: center; padding: 15px; background: var(--card-gradient); border-radius: 12px; border: 1px solid var(--border-color); }
