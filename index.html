@@ -176,54 +176,20 @@
             background: linear-gradient(135deg, #1bd741, #128c7e);
         }
 
-                /* డెస్క్‌టాప్ వ్యూ (768px కంటే పెద్ద స్క్రీన్): వీడియోలన్నీ ఒకే రోలో పెద్ద సైజులో */
+        /* డెస్క్‌టాప్ వ్యూ (1024px మరియు అంతకంటే పెద్ద స్క్రీన్): స్క్రోలింగ్ లేకుండా ఒక వరుసలో 5 వీడియోలు */
         @media (min-width: 1024px) {
-    #videos-section {
-        max-width: 96%;
-    }
-    .video-grid {
-        display: grid;
-        grid-template-columns: repeat(5, 1fr);
-        gap: 16px;
-        flex-direction: initial;
-        flex-wrap: initial;
-        overflow-x: initial;
-        align-items: stretch;
-    }
-    .video-card {
-        flex: none;
-        max-width: 100%;
-        width: 100%;
-    }
-        
-            
+            #videos-section {
+                max-width: 96%;
             }
             .video-grid {
-                flex-direction: row;
-                flex-wrap: nowrap;
-                overflow-x: auto;
-                justify-content: flex-start;
+                display: grid;
+                grid-template-columns: repeat(5, 1fr);
+                gap: 16px;
                 align-items: stretch;
-                padding-bottom: 16px;
-                gap: 24px;
-                scroll-snap-type: x mandatory;
-                -webkit-overflow-scrolling: touch;
             }
             .video-card {
-                flex: 0 0 600px; /* డెస్క్‌టాప్‌లో పెద్ద సైజు */
-                max-width: 600px;
-                scroll-snap-align: start;
-            }
-            .video-grid::-webkit-scrollbar {
-                height: 8px;
-            }
-            .video-grid::-webkit-scrollbar-track {
-                background: rgba(255, 255, 255, 0.05);
-                border-radius: 10px;
-            }
-            .video-grid::-webkit-scrollbar-thumb {
-                background: #ff6b00;
-                border-radius: 10px;
+                width: 100%;
+                max-width: 100%;
             }
         }
 
@@ -373,23 +339,7 @@
             <div class="video-title">RAVITEJA CREATIONS - DEMO 4</div>
             <div class="video-actions">
                 <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=299&cu=INR" class="video-btn-slim video-pay-btn" data-key="pay299Btn">Pay ₹299</a>
-                <a href="https://wa.me/919618326656?text=Hi%20Raviteja%20Creations%2C%20I%20want%20to%20order%20DEMO%204%20(Rs.299)" target="_blank" rel="noopener" class="video-btn-slim video-wa-btn" data-key="waBtn">WhatsApp</a>
-            </div>
-        </div>
-
-        <!-- వీడియో 5 -->
-        <div class="video-card" data-vid-cat="other">
-            <div class="video-container" style="position: relative; width: 100%;">
-                <video controls controlsList="nodownload" oncontextmenu="return false;" playsinline preload="metadata">
-                    <source src="https://raw.githubusercontent.com/ddambodanty-rgb/RAVITEJA-CREATIONS-/main/VID_20261221_103312_458.mp4" type="video/mp4">
-                    మీ బ్రౌజర్ ఈ వీడియోను సపోర్ట్ చేయడం లేదు.
-                </video>
-                <img src="https://i.ibb.co/TDNy8Nhd/Picsart-26-07-19-15-32-16-564.png" alt="RAVITEJA CREATIONS Logo" style="position: absolute; top: 12px; right: 12px; width: 35px; height: auto; z-index: 10; pointer-events: none; border-radius: 6px; opacity: 0.9;">
-            </div>
-            <div class="video-title">RAVITEJA CREATIONS - DEMO 5</div>
-            <div class="video-actions">
-                <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=299&cu=INR" class="video-btn-slim video-pay-btn" data-key="pay299Btn">Pay ₹299</a>
-                <a href="https://wa.me/919618326656?text=Hi%20Raviteja%20Creations%2C%20I%20want%20to%20order%20DEMO%205%20(Rs.299)" target="_blank" rel="noopener" class="video-btn-slim video-wa-btn" data-key="waBtn">WhatsApp</a>
+                 <a href="https://wa.me/919618326656?text=Hi%20Raviteja%20Creations%2C%20I%20want%20to%20order%20DEMO%205%20(Rs.299)" target="_blank" rel="noopener" class="video-btn-slim video-wa-btn" data-key="waBtn">WhatsApp</a>
             </div>
         </div>
     </div>
@@ -567,7 +517,7 @@
         }
     });
 
-        const translations = {
+    const translations = {
         te: {
             homePackages: "పాపులర్ ప్యాకేజీలు",
             bronzeTitle: "బ్రోంజ్ ప్లాన్ (30 సెకన్ల వీడియో)",
