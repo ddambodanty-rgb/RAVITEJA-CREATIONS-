@@ -177,9 +177,26 @@
         }
 
                 /* డెస్క్‌టాప్ వ్యూ (768px కంటే పెద్ద స్క్రీన్): వీడియోలన్నీ ఒకే రోలో పెద్ద సైజులో */
-        @media (min-width: 768px) {
-            #videos-section {
-                max-width: 96%;
+        @media (min-width: 1024px) {
+    #videos-section {
+        max-width: 96%;
+    }
+    .video-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 16px;
+        flex-direction: initial;
+        flex-wrap: initial;
+        overflow-x: initial;
+        align-items: stretch;
+    }
+    .video-card {
+        flex: none;
+        max-width: 100%;
+        width: 100%;
+    }
+        
+            
             }
             .video-grid {
                 flex-direction: row;
