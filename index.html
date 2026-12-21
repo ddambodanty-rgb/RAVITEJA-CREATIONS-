@@ -197,9 +197,43 @@
         }
 
         /* డెస్క్‌టాప్ వ్యూ (1024px+): 5 వీడియోలు ఒకే వరుసలో నిండుగా */
-        @media (min-width: 1024px) {
-            #videos-section {
-                max-width: 96%;
+        /* మొబైల్ వ్యూ (Default): 2 వీడియోలు పక్కపక్కన */
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    align-items: stretch;
+}
+
+.video-card {
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.video-card video,
+.video-card iframe,
+.video-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* డెస్క్‌టాప్ వ్యూ (1024px+): 5 వీడియోలు పక్కపక్కన */
+@media (min-width: 1024px) {
+    #videos-section {
+        max-width: 96%;
+        margin: 0 auto;
+    }
+
+    .video-grid {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 16px;
+    }
+}
+        
             }
             .video-grid {
                 display: grid;
