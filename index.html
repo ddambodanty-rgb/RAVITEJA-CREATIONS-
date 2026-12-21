@@ -237,18 +237,20 @@
     }
 }
         
-            }
+        
             .video-grid {
-                display: grid;
-                grid-template-columns: repeat(2, 1fr);
-                gap: 16px;
-                align-items: stretch;
-            }
-            .video-card {
-                width: 100%;
-                max-width: 100%;
-            }
-        }
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px 10px;
+    align-items: start;
+}
+.video-card {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    height: auto;
+}
+        
 
         .setting-row { display: flex; justify-content: space-between; align-items: center; padding: 15px; background: var(--card-gradient); border-radius: 12px; border: 1px solid var(--border-color); }
         .toggle-btn { background: var(--btn-gradient); color: #fff; border: none; padding: 10px 18px; border-radius: 22px; font-size: 14px; font-weight: 700; cursor: pointer; }
