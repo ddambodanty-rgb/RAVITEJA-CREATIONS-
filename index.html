@@ -108,7 +108,7 @@
         .filter-btn.active { background: var(--btn-gradient); color: #fff; border-color: transparent; }
         .poster-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
         .poster-grid img { width: 100%; height: 225px; object-fit: cover; border-radius: 10px; background: #1a1a24; cursor: pointer; border: 1px solid var(--border-color); pointer-events: auto; }
-        .poster-grid img.hidden-item { display: none; }
+        .poster-grid img.hidden-item, .video-card.hidden-item { display: none; }
         .video-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
         .video-card { width: 100%; max-width: 560px; background: var(--card-gradient); border: 1px solid var(--border-color); padding: 14px; border-radius: 14px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); }
         .video-card video { width: 100%; height: auto; aspect-ratio: 16/9; border-radius: 8px; background: #000; display: block; }
@@ -180,14 +180,25 @@
     </div>
 </section>
 
-<section id="videos-section" class="section">
+    <section id="videos-section" class="section">
     <div class="section-header" style="margin-bottom: 20px;">
         <h2 style="color: #ff9d1c; border-left: 4px solid #ff9d1c; padding-left: 10px;" data-key="allVideosTitle">Video Demos</h2>
     </div>
 
+    <!-- వీడియో కేటగిరీ ఫిల్టర్ బార్ -->
+    <div class="filter-bar">
+        <button type="button" class="filter-btn active" data-vid-cat="all">All</button>
+        <button type="button" class="filter-btn" data-vid-cat="birthday">Birthday</button>
+        <button type="button" class="filter-btn" data-vid-cat="love-song">Love Song</button>
+        <button type="button" class="filter-btn" data-vid-cat="love-lyrical">Love Lyrical</button>
+        <button type="button" class="filter-btn" data-vid-cat="boys">Boys</button>
+        <button type="button" class="filter-btn" data-vid-cat="girls">Girls</button>
+        <button type="button" class="filter-btn" data-vid-cat="other">Other</button>
+    </div>
+
     <div class="video-grid">
         <!-- వీడియో 1 -->
-        <div class="video-card">
+        <div class="video-card" data-vid-cat="boys">
             <div class="video-container" style="position: relative; width: 100%;">
                 <video controls controlsList="nodownload" oncontextmenu="return false;" playsinline preload="metadata">
                     <source src="https://raw.githubusercontent.com/ddambodanty-rgb/RAVITEJA-CREATIONS-/main/1795424670138.mp4" type="video/mp4">
@@ -199,7 +210,7 @@
         </div>
 
         <!-- వీడియో 2 -->
-        <div class="video-card">
+        <div class="video-card" data-vid-cat="love-lyrical">
             <div class="video-container" style="position: relative; width: 100%;">
                 <video controls controlsList="nodownload" oncontextmenu="return false;" playsinline preload="metadata">
                     <source src="https://raw.githubusercontent.com/ddambodanty-rgb/RAVITEJA-CREATIONS-/main/VID_20261219_180911_148.mp4" type="video/mp4">
@@ -211,7 +222,7 @@
         </div>
 
         <!-- వీడియో 3 -->
-        <div class="video-card">
+        <div class="video-card" data-vid-cat="birthday">
             <div class="video-container" style="position: relative; width: 100%;">
                 <video controls controlsList="nodownload" oncontextmenu="return false;" playsinline preload="metadata">
                     <source src="https://raw.githubusercontent.com/ddambodanty-rgb/RAVITEJA-CREATIONS-/main/VID_20261221_111753_034.mp4" type="video/mp4">
@@ -223,7 +234,7 @@
         </div>
 
         <!-- వీడియో 4 -->
-        <div class="video-card">
+        <div class="video-card" data-vid-cat="girls">
             <div class="video-container" style="position: relative; width: 100%;">
                 <video controls controlsList="nodownload" oncontextmenu="return false;" playsinline preload="metadata">
                     <source src="https://raw.githubusercontent.com/ddambodanty-rgb/RAVITEJA-CREATIONS-/main/VID_20261221_103412_100.mp4" type="video/mp4">
@@ -235,7 +246,7 @@
         </div>
 
         <!-- వీడియో 5 -->
-        <div class="video-card">
+        <div class="video-card" data-vid-cat="other">
             <div class="video-container" style="position: relative; width: 100%;">
                 <video controls controlsList="nodownload" oncontextmenu="return false;" playsinline preload="metadata">
                     <source src="https://raw.githubusercontent.com/ddambodanty-rgb/RAVITEJA-CREATIONS-/main/VID_20261221_103312_458..mp4" type="video/mp4">
@@ -248,8 +259,7 @@
     </div>
 </section>
 
-
-    <section id="demos-section" class="section">
+<section id="demos-section" class="section">
     <div class="section-title" data-key="allDemosTitle">All Demo Posters (Click to View & Pay)</div>
     <div class="filter-bar">
         <button type="button" class="filter-btn active" data-cat="all">All</button>
@@ -318,7 +328,7 @@
     </div>
 </section>
 
-<section id="packages-section" class="section">
+    <section id="packages-section" class="section">
     <div class="section-title" data-key="allPackagesTitle">Standard Pricing</div>
     <div class="card">
         <h3 data-key="pkgBronzeTitle">Bronze Plan</h3>
@@ -404,7 +414,7 @@
     </div>
 </div>
 
-    <nav>
+<nav>
     <button type="button" class="nav-btn active-tab" data-target="home-section" data-key="navHome">Home</button>
     <button type="button" class="nav-btn" data-target="videos-section" data-key="navVideos">Videos</button>
     <button type="button" class="nav-btn" data-target="demos-section" data-key="navDemos">Demos</button>
@@ -537,12 +547,25 @@
         btn.addEventListener('click', () => showSection(btn.getAttribute('data-nav')));
     });
 
-    document.querySelectorAll('.filter-btn').forEach(btn => {
+    // వీడియో కేటగిరీ ఫిల్టర్ లాజిక్
+    document.querySelectorAll('#videos-section .filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const category = btn.getAttribute('data-vid-cat');
+            document.querySelectorAll('#videos-section .filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('#videos-section .video-card').forEach(card => {
+                card.classList.toggle('hidden-item', category !== 'all' && card.getAttribute('data-vid-cat') !== category);
+            });
+        });
+    });
+
+    // పోస్టర్ డెమో కేటగిరీ ఫిల్టర్ లాజిక్
+    document.querySelectorAll('#demos-section .filter-btn').forEach(btn => {
         btn.addEventListener('click', () => {
             const category = btn.getAttribute('data-cat');
-            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('#demos-section .filter-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
-            document.querySelectorAll('.poster-grid img').forEach(img => {
+            document.querySelectorAll('#demos-section .poster-grid img').forEach(img => {
                 img.classList.toggle('hidden-item', category !== 'all' && img.getAttribute('data-cat') !== category);
             });
         });
