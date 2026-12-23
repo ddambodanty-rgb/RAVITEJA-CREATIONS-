@@ -109,24 +109,28 @@
         .poster-grid img { width: 100%; height: 225px; object-fit: cover; border-radius: 10px; background: #1a1a24; cursor: pointer; border: 1px solid var(--border-color); pointer-events: auto; }
         .poster-grid img.hidden-item, .video-card.hidden-item { display: none !important; }
 
-        /* వీడియో గ్రిడ్ - మొబైల్ డిఫాల్ట్ */
-        .video-grid { 
-            display: flex; 
-            flex-direction: column; 
-            align-items: center; 
-            gap: 20px; 
+        /* వీడియో గ్రిడ్ - మొబైల్ వ్యూ (2 వీడియోలు పక్కపక్కన) */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px 10px;
+            align-items: start;
         }
         .video-card { 
             width: 100%; 
-            max-width: 400px; 
+            max-width: 100%; 
+            min-width: 0;
+            overflow: hidden;
             background: var(--card-gradient); 
             border: 1px solid var(--border-color); 
             padding: 14px 14px 20px 14px;
             border-radius: 14px; 
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); 
+            box-sizing: border-box;
+            height: auto;
         }
 
- /* ప్రివ్యూ బాక్స్ అన్నీ 9:16 లో ఒకే సైజులో కనిపించడానికి */
+        /* ప్రివ్యూ బాక్స్ అన్నీ 9:16 లో ఒకే సైజులో కనిపించడానికి */
         .video-container {
             position: relative;
             width: 100%;
@@ -138,8 +142,8 @@
         .video-card video,
         .video-card iframe { 
             position: absolute;
-            top:0;
-            left:0;
+            top: 0;
+            left: 0;
             width: 100%;
             height: 100%;
             object-fit: cover;
@@ -147,6 +151,11 @@
             background: #000;
             display: block;
             border: none;
+        }
+        .video-card .video-container img {
+            width: 35px !important;
+            height: auto !important;
+            object-fit: contain !important;
         }
 
         /* వీడియో ఫుల్ స్క్రీన్‌లో లేదా ప్లే అయినప్పుడు దాని అసలు ఆస్పెక్ట్ రేషియో */
@@ -199,56 +208,17 @@
             background: linear-gradient(135deg, #1bd741, #128c7e);
         }
 
-        /* డెస్క్‌టాప్ వ్యూ (1024px+): 5 వీడియోలు ఒకే వరుసలో నిండుగా */
-        /* మొబైల్ వ్యూ (Default): 2 వీడియోలు పక్కపక్కన */
-.video-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-    align-items: stretch;
-}
-
-.video-card {
-    width: 100%;
-    border-radius: 10px;
-}
-
-.video-card video,
-.video-card iframe,
-.video-card img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
-
-/* డెస్క్‌టాప్ వ్యూ (1024px+): 5 వీడియోలు పక్కపక్కన */
-@media (min-width: 1024px) {
-    #videos-section {
-        max-width: 96%;
-        margin: 0 auto;
-    }
-
-    .video-grid {
-        grid-template-columns: repeat(5, 1fr);
-        gap: 16px;
-    }
-}
-        
-        
+        /* డెస్క్‌టాప్ వ్యూ (1024px+): 5 వీడియోలు పక్కపక్కన */
+        @media (min-width: 1024px) {
+            #videos-section {
+                max-width: 96%;
+                margin: 0 auto;
+            }
             .video-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px 10px;
-    align-items: start;
-}
-.video-card {
-    width: 100%;
-    max-width: 100%;
-    box-sizing: border-box;
-    height: auto;
-}
-        
+                grid-template-columns: repeat(5, 1fr);
+                gap: 16px;
+            }
+        }
 
         .setting-row { display: flex; justify-content: space-between; align-items: center; padding: 15px; background: var(--card-gradient); border-radius: 12px; border: 1px solid var(--border-color); }
         .toggle-btn { background: var(--btn-gradient); color: #fff; border: none; padding: 10px 18px; border-radius: 22px; font-size: 14px; font-weight: 700; cursor: pointer; }
@@ -306,23 +276,22 @@
         .nav-btn { flex: 1; background: none; border: none; font-size: 11px; font-weight: 700; color: #aaa; cursor: pointer; padding: 9px 4px; border-radius: 20px; white-space: nowrap; }
         .nav-btn.active-tab { background: var(--btn-gradient); color: #fff; } 
         .poster-grid img:focus,
-.poster-grid img:hover {
-  outline: 3px solid #ff9d1c;
-  transform: scale(1.03);
-  transition: transform 0.2s ease;
-}
-        
+        .poster-grid img:hover {
+            outline: 3px solid #ff9d1c;
+            transform: scale(1.03);
+            transition: transform 0.2s ease;
+        }
     </style>
 </head>
 <body>
 
     <header>
-    <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
-        <img src="https://i.ibb.co/Y4Ws3GKK/IMG-20261216-230553.png" alt="RAVITEJA CREATIONS logo" class="header-logo-img">
-        <div class="logo">RAVITEJA CREATIONS</div>
-    </div>
-    <div class="tagline">Visual Effects • Video Editing • Poster Studio</div>
-</header>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+            <img src="https://i.ibb.co/Y4Ws3GKK/IMG-20261216-230553.png" alt="RAVITEJA CREATIONS logo" class="header-logo-img">
+            <div class="logo">RAVITEJA CREATIONS</div>
+        </div>
+        <div class="tagline">Visual Effects • Video Editing • Poster Studio</div>
+    </header>
 
 <section id="home-section" class="section active">
     <div class="section-title" data-key="homePackages">Popular Packages</div>
@@ -330,27 +299,27 @@
         <h3 data-key="bronzeTitle">బ్రోంజ్ ప్లాన్ (30 సెకన్ల వీడియో)</h3>
         <p data-key="bronzeDesc">V1 ఇమేజ్, కాపీరైట్ లేని BGM, హై-క్వాలిటీ రీల్స్, స్టేటస్ మరియు ప్రోమో వీడియో ఎడిటింగ్, 48 గంటల్లో డెలివరీ.</p>
         <div class="price">₹399</div>
-        <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=400&cu=INR" class="pay-btn" data-key="pay400">Pay ₹400 via PhonePe</a>
+        <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=399&cu=INR" class="pay-btn" data-key="pay399">Pay ₹399 via PhonePe</a>
     </div>
     <div class="card">
         <span class="badge" data-key="badgePopular">Popular</span>
         <h3 data-key="silverTitle">సిల్వర్ మంత్లీ సబ్‌స్క్రిప్షన్</h3>
         <p data-key="silverDesc">నెలవారీ వీడియో ఎడిటింగ్, 60 సెకన్ల వీడియో, 38 గంటల్లో డెలివరీ, 2 రివిజన్లు.</p>
         <div class="price">₹799</div>
-        <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=800&cu=INR" class="pay-btn" data-key="pay800">Pay ₹400 via PhonePe</a>
+        <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=799&cu=INR" class="pay-btn" data-key="pay799">Pay ₹799 via PhonePe</a>
     </div>
     <div class="card">
         <h3 data-key="pkgGoldTitle">గోల్డ్ ప్లాన్</h3>
         <p data-key="pkgGoldDesc">అడ్వాన్స్‌డ్ వీడియో ఎడిటింగ్ & ప్రీమియం డిజైన్స్, 120 సెకన్ల వీడియో, పోస్టర్ డిజైన్, కాపీరైట్ లేని BGM, అపరిమిత రివిజన్లు, 24 గంటల్లో డెలివరీ.</p>
         <div class="price">₹1199</div>
-        <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=1200&cu=INR" class="pay-btn" data-key="pay1200">Pay ₹1200 via PhonePe</a>
+        <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=1199&cu=INR" class="pay-btn" data-key="pay1199">Pay ₹1199 via PhonePe</a>
     </div>
     <div class="card">
         <span class="badge">VIP</span>
         <h3 data-key="pkgDiamondTitle">డైమండ్ ప్లాన్</h3>
         <p data-key="pkgDiamondDesc">పూర్తి స్థాయి కమర్షియల్ వీడియోలు & అపరిమితమైన సర్వీస్.</p>
         <div class="price">₹2499</div>
-        <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=2500&cu=INR" class="pay-btn" data-key="pay2500">Pay ₹2500 via PhonePe</a>
+        <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=2499&cu=INR" class="pay-btn" data-key="pay2499">Pay ₹2499 via PhonePe</a>
     </div>
 
     <div class="section-title" data-key="homeDemos">Quick Showcase</div>
@@ -371,8 +340,6 @@
     <div class="filter-bar">
         <button type="button" class="filter-btn active" data-vid-cat="all">All</button>
         <button type="button" class="filter-btn" data-vid-cat="vfx">VFX</button>
-        <button type="button" class="filter-btn" data-vid-cat="bgm">BGM</button>
-        <button type="button" class="filter-btn" data-vid-cat="graphics">Graphics</button>
         <button type="button" class="filter-btn" data-vid-cat="wedding-invitation">Wedding Invitation</button>
         <button type="button" class="filter-btn" data-vid-cat="birthday">Birthday</button>
         <button type="button" class="filter-btn" data-vid-cat="love-song">Love Song</button>
@@ -395,7 +362,7 @@
             <div class="video-title">RAVITEJA CREATIONS - DEMO 1</div>
             <div class="video-actions">
                 <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=300&cu=INR" class="video-btn-slim video-pay-btn" data-key="pay300Btn">Pay ₹300</a>
-                <a href="https://wa.me/919618326656?text=Hi%20Raviteja%20Creations%2C%20I%20want%20to%20order%20DEMO%201%20(Rs.299)" target="_blank" rel="noopener" class="video-btn-slim video-wa-btn" data-key="waBtn">WhatsApp</a>
+                <a href="https://wa.me/919618326656?text=Hi%20Raviteja%20Creations%2C%20I%20want%20to%20order%20DEMO%201%20(Rs.300)" target="_blank" rel="noopener" class="video-btn-slim video-wa-btn" data-key="waBtn">WhatsApp</a>
             </div>
         </div>
 
@@ -406,12 +373,12 @@
                     <source src="https://raw.githubusercontent.com/ddambodanty-rgb/RAVITEJA-CREATIONS-/main/VID_20261221_154634_883.mp4" type="video/mp4">
                     మీ బ్రౌజర్ ఈ వీడియోను సపోర్ట్ చేయడం లేదు.
                 </video>
-                < src="https://i.imgibb.co/TDNy8Nhd/Picsart-26-07-19-15-32-16-564.png" alt="RAVITEJA CREATIONS Logo" style="position: absolute; top: 12px; right: 12px; width: 35px; height: auto; z-index: 10; pointer-events: none; border-radius: 6px; opacity: 0.9;">
+                <img src="https://i.ibb.co/TDNy8Nhd/Picsart-26-07-19-15-32-16-564.png" alt="RAVITEJA CREATIONS Logo" style="position: absolute; top: 12px; right: 12px; width: 35px; height: auto; z-index: 10; pointer-events: none; border-radius: 6px; opacity: 0.9;">
             </div>
             <div class="video-title">RAVITEJA CREATIONS - DEMO 2</div>
             <div class="video-actions">
                 <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=300&cu=INR" class="video-btn-slim video-pay-btn" data-key="pay300Btn">Pay ₹300</a>
-                <a href="https://wa.me/919618326656?text=Hi%20Raviteja%20Creations%2C%20I%20want%20to%20order%20DEMO%202%20(Rs.299)" target="_blank" rel="noopener" class="video-btn-slim video-wa-btn" data-key="waBtn">WhatsApp</a>
+                <a href="https://wa.me/919618326656?text=Hi%20Raviteja%20Creations%2C%20I%20want%20to%20order%20DEMO%202%20(Rs.300)" target="_blank" rel="noopener" class="video-btn-slim video-wa-btn" data-key="waBtn">WhatsApp</a>
             </div>
         </div>
 
@@ -427,7 +394,7 @@
             <div class="video-title">RAVITEJA CREATIONS - DEMO 3</div>
             <div class="video-actions">
                 <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=300&cu=INR" class="video-btn-slim video-pay-btn" data-key="pay300Btn">Pay ₹300</a>
-                <a href="https://wa.me/919618326656?text=Hi%20Raviteja%20Creations%2C%20I%20want%20to%20order%20DEMO%203%20(Rs.299)" target="_blank" rel="noopener" class="video-btn-slim video-wa-btn" data-key="waBtn">WhatsApp</a>
+                <a href="https://wa.me/919618326656?text=Hi%20Raviteja%20Creations%2C%20I%20want%20to%20order%20DEMO%203%20(Rs.300)" target="_blank" rel="noopener" class="video-btn-slim video-wa-btn" data-key="waBtn">WhatsApp</a>
             </div>
         </div>
 
@@ -443,59 +410,62 @@
             <div class="video-title">RAVITEJA CREATIONS - DEMO 4</div>
             <div class="video-actions">
                 <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=300&cu=INR" class="video-btn-slim video-pay-btn" data-key="pay300Btn">Pay ₹300</a>
-                <a href="https://wa.me/919618326656?text=Hi%20Raviteja%20Creations%2C%20I%20want%20to%20order%20DEMO%204%20(Rs.299)" target="_blank" rel="noopener" class="video-btn-slim video-wa-btn" data-key="waBtn">WhatsApp</a>
+                <a href="https://wa.me/919618326656?text=Hi%20Raviteja%20Creations%2C%20I%20want%20to%20order%20DEMO%204%20(Rs.300)" target="_blank" rel="noopener" class="video-btn-slim video-wa-btn" data-key="waBtn">WhatsApp</a>
             </div>
         </div>
 
         <!-- వీడియో 5 -->
-<div class="video-card" data-vid-cat="other">
-  <div class="video-container">
-    <video src="https://raw.githubusercontent.com/ddambodanty-rgb/RAVITEJA-CREATIONS-/main/VID_20261221_103312_458.mp4" controls preload="metadata"></video>
-    <img src="https://i.ibb.co/TDNy8Nhd/Picsart-26-07-19-15-32-16-564.png" alt="RAVITEJA CREATIONS Logo" style="position: absolute; top: 12px; right: 12px; width: 35px; height: auto; z-index: 2;">
-  </div>
-  <div class="video-title">RAVITEJA CREATIONS - DEMO 5</div>
-  <div class="video-actions">
-    <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=300&cu=INR" class="video-btn-slim video-pay-btn" data-key="pay300Btn">Pay ₹300</a>
-    <a href="https://wa.me/919618326656?text=Hi%20RAVITEJA%20CREATIONS%2C%20I%20want%20to%20order%20DEMO%205" class="video-btn-slim video-wa-btn" target="_blank">WhatsApp</a>
-      
+        <div class="video-card" data-vid-cat="other">
+            <div class="video-container">
+                <video src="https://raw.githubusercontent.com/ddambodanty-rgb/RAVITEJA-CREATIONS-/main/VID_20261221_103312_458.mp4" controls preload="metadata"></video>
+                <img src="https://i.ibb.co/TDNy8Nhd/Picsart-26-07-19-15-32-16-564.png" alt="RAVITEJA CREATIONS Logo" style="position: absolute; top: 12px; right: 12px; width: 35px; height: auto; z-index: 10; pointer-events: none; border-radius: 6px; opacity: 0.9;">
+            </div>
+            <div class="video-title">RAVITEJA CREATIONS - DEMO 5</div>
+            <div class="video-actions">
+                <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=300&cu=INR" class="video-btn-slim video-pay-btn" data-key="pay300Btn">Pay ₹300</a>
+                <a href="https://wa.me/919618326656?text=Hi%20RAVITEJA%20CREATIONS%2C%20I%20want%20to%20order%20DEMO%205" class="video-btn-slim video-wa-btn" target="_blank" rel="noopener">WhatsApp</a>
             </div>
         </div>
+
         <!-- వీడియో 6 -->
-<div class="video-card" data-vid-cat="other">
-  <div class="video-container">
-    <video src="https://raw.githubusercontent.com/ddambodanty-rgb/RAVITEJA-CREATIONS-/main/VID_20261210_141749_963.mp4" controls preload="metadata"></video>
-    <img src="https://i.ibb.co/TDNy8Nhd/Picsart-26-07-19-15-32-16-564.png" alt="RAVITEJA CREATIONS Logo" style="position: absolute; top: 12px; right: 12px; width: 35px; height: auto; z-index: 2;">
-  </div>
-  <div class="video-title">RAVITEJA CREATIONS - DEMO 6</div>
-  <div class="video-actions">
-    <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=300&cu=INR" class="video-btn-slim video-pay-btn" data-key="pay300Btn">Pay ₹300</a>
-    <a href="https://wa.me/919618326656?text=Hi%20RAVITEJA%20CREATIONS%2C%20I%20want%20to%20order%20DEMO%206" class="video-btn-slim video-wa-btn" target="_blank">WhatsApp</a>
-  </div>
-</div>
-  <!-- వీడియో 7 -->
-<div class="video-card" data-vid-cat="other">
-  <div class="video-container">
-    <video src="https://raw.githubusercontent.com/ddambodanty-rgb/RAVITEJA-CREATIONS-/main/Full%20Project%20%5B885D773%5D.mp4" controls preload="metadata"></video>
-    <img src="https://i.ibb.co/TDNy8Nhd/Picsart-26-07-19-15-32-16-564.png" alt="RAVITEJA CREATIONS Logo" style="position: absolute; top: 12px; right: 12px; width: 35px; height: auto; z-index: 2;">
-  </div>
-  <div class="video-title">RAVITEJA CREATIONS - DEMO 7</div>
-  <div class="video-actions">
-    <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=300&cu=INR" class="video-btn-slim video-pay-btn" data-key="pay300Btn">Pay ₹300</a>
-    <a href="https://wa.me/919618326656?text=Hi%20RAVITEJA%20CREATIONS%2C%20I%20want%20to%20order%20DEMO%207" class="video-btn-slim video-wa-btn" target="_blank">WhatsApp</a>
-  </div>
-</div>
-          <!-- వీడియో 8 -->
-<div class="video-card" data-vid-cat="other">
-  <div class="video-container">
-    <video src="https://raw.githubusercontent.com/ddambodanty-rgb/RAVITEJA-CREATIONS-/main/video_20261222_203153_edit.mp4" controls preload="metadata"></video>
-    <img src="https://i.ibb.co/TDNy8Nhd/Picsart-26-07-19-15-32-16-564.png" alt="RAVITEJA CREATIONS Logo" style="position: absolute; top: 12px; right: 12px; width: 35px; height: auto; z-index: 2;">
-  </div>
-  <div class="video-title">RAVITEJA CREATIONS - DEMO 8</div>
-  <div class="video-actions">
-    <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=300&cu=INR" class="video-btn-slim video-pay-btn" data-key="pay300Btn">Pay ₹300</a>
-    <a href="https://wa.me/919618326656?text=Hi%20RAVITEJA%20CREATIONS%2C%20I%20want%20to%20order%20DEMO%207" class="video-btn-slim video-wa-btn" target="_blank">WhatsApp</a>
-  </div>
-</div>
+        <div class="video-card" data-vid-cat="other">
+            <div class="video-container">
+                <video src="https://raw.githubusercontent.com/ddambodanty-rgb/RAVITEJA-CREATIONS-/main/VID_20261210_141749_963.mp4" controls preload="metadata"></video>
+                <img src="https://i.ibb.co/TDNy8Nhd/Picsart-26-07-19-15-32-16-564.png" alt="RAVITEJA CREATIONS Logo" style="position: absolute; top: 12px; right: 12px; width: 35px; height: auto; z-index: 10; pointer-events: none; border-radius: 6px; opacity: 0.9;">
+            </div>
+            <div class="video-title">RAVITEJA CREATIONS - DEMO 6</div>
+            <div class="video-actions">
+                <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=300&cu=INR" class="video-btn-slim video-pay-btn" data-key="pay300Btn">Pay ₹300</a>
+                <a href="https://wa.me/919618326656?text=Hi%20RAVITEJA%20CREATIONS%2C%20I%20want%20to%20order%20DEMO%206" class="video-btn-slim video-wa-btn" target="_blank" rel="noopener">WhatsApp</a>
+            </div>
+        </div>
+
+        <!-- వీడియో 7 -->
+        <div class="video-card" data-vid-cat="other">
+            <div class="video-container">
+                <video src="https://raw.githubusercontent.com/ddambodanty-rgb/RAVITEJA-CREATIONS-/main/Full%20Project%20%5B885D773%5D.mp4" controls preload="metadata"></video>
+                <img src="https://i.ibb.co/TDNy8Nhd/Picsart-26-07-19-15-32-16-564.png" alt="RAVITEJA CREATIONS Logo" style="position: absolute; top: 12px; right: 12px; width: 35px; height: auto; z-index: 10; pointer-events: none; border-radius: 6px; opacity: 0.9;">
+            </div>
+            <div class="video-title">RAVITEJA CREATIONS - DEMO 7</div>
+            <div class="video-actions">
+                <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=300&cu=INR" class="video-btn-slim video-pay-btn" data-key="pay300Btn">Pay ₹300</a>
+                <a href="https://wa.me/919618326656?text=Hi%20RAVITEJA%20CREATIONS%2C%20I%20want%20to%20order%20DEMO%207" class="video-btn-slim video-wa-btn" target="_blank" rel="noopener">WhatsApp</a>
+            </div>
+        </div>
+
+        <!-- వీడియో 8 -->
+        <div class="video-card" data-vid-cat="other">
+            <div class="video-container">
+                <video src="https://raw.githubusercontent.com/ddambodanty-rgb/RAVITEJA-CREATIONS-/main/video_20261222_203153_edit.mp4" controls preload="metadata"></video>
+                <img src="https://i.ibb.co/TDNy8Nhd/Picsart-26-07-19-15-32-16-564.png" alt="RAVITEJA CREATIONS Logo" style="position: absolute; top: 12px; right: 12px; width: 35px; height: auto; z-index: 10; pointer-events: none; border-radius: 6px; opacity: 0.9;">
+            </div>
+            <div class="video-title">RAVITEJA CREATIONS - DEMO 8</div>
+            <div class="video-actions">
+                <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=300&cu=INR" class="video-btn-slim video-pay-btn" data-key="pay300Btn">Pay ₹300</a>
+                <a href="https://wa.me/919618326656?text=Hi%20RAVITEJA%20CREATIONS%2C%20I%20want%20to%20order%20DEMO%208" class="video-btn-slim video-wa-btn" target="_blank" rel="noopener">WhatsApp</a>
+            </div>
+        </div>
+
         <!-- వీడియో 9 -->
         <div class="video-card" data-vid-cat="birthday">
             <div class="video-container">
@@ -508,10 +478,11 @@
             <div class="video-title">RAVITEJA CREATIONS - DEMO 9</div>
             <div class="video-actions">
                 <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=300&cu=INR" class="video-btn-slim video-pay-btn" data-key="pay300Btn">Pay ₹300</a>
-                <a href="https://wa.me/919618326656?text=Hi%20Raviteja%20Creations%2C%20I%20want%20to%20order%20DEMO%203%20(Rs.299)" target="_blank" rel="noopener" class="video-btn-slim video-wa-btn" data-key="waBtn">WhatsApp</a>
+                <a href="https://wa.me/919618326656?text=Hi%20Raviteja%20Creations%2C%20I%20want%20to%20order%20DEMO%209%20(Rs.300)" target="_blank" rel="noopener" class="video-btn-slim video-wa-btn" data-key="waBtn">WhatsApp</a>
             </div>
         </div>
-         <!-- వీడియో 10-->
+
+        <!-- వీడియో 10 -->
         <div class="video-card" data-vid-cat="birthday">
             <div class="video-container">
                 <video controls controlsList="nodownload" oncontextmenu="return false;" playsinline preload="metadata">
@@ -523,143 +494,141 @@
             <div class="video-title">RAVITEJA CREATIONS - DEMO 10</div>
             <div class="video-actions">
                 <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=300&cu=INR" class="video-btn-slim video-pay-btn" data-key="pay300Btn">Pay ₹300</a>
-                <a href="https://wa.me/919618326656?text=Hi%20Raviteja%20Creations%2C%20I%20want%20to%20order%20DEMO%203%20(Rs.299)" target="_blank" rel="noopener" class="video-btn-slim video-wa-btn" data-key="waBtn">WhatsApp</a>
+                <a href="https://wa.me/919618326656?text=Hi%20Raviteja%20Creations%2C%20I%20want%20to%20order%20DEMO%2010%20(Rs.300)" target="_blank" rel="noopener" class="video-btn-slim video-wa-btn" data-key="waBtn">WhatsApp</a>
             </div>
         </div>
-<!-- వీడియో 11 -->
-<div class="video-card" data-vid-cat="birthday">
-  <div class="video-container">
-    <video controls controlsList="nodownload" oncontextmenu="return false;" playsinline preload="metadata">
-      <source src="https://raw.githubusercontent.com/ddambodanty-rgb/RAVITEJA-CREATIONS-/main/VID_20261223_010600_198.mp4" type="video/mp4">
-      మీ బ్రౌజర్ ఈ వీడియోను సపోర్ట్ చేయడం లేదు.
-    </video>
-    <img src="https://i.imgibb.co/TDNy8Nhd/Picsart-26-07-19-15-32-16-564.png" alt="RAVITEJA CREATIONS Logo" style="position: absolute; top: 12px; right: 12px; width: 35px; height: auto; z-index: 10; pointer-events: none; border-radius: 6px; opacity: 0.9;">
-  </div>
-  <div class="video-title">RAVITEJA CREATIONS - DEMO 11</div>
-  <div class="video-actions">
-    <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=300&cu=INR" class="video-btn-slim video-pay-btn" data-key="pay300Btn">Pay ₹300</a>
-    <a href="https://wa.me/919618326656?text=Hi%20Raviteja%20Creations%2C%20I%20want%20to%20order%20DEMO%2011%20(Rs.300)" class="video-btn-slim video-wa-btn" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-  </div>
-</div>
-<!-- వీడియో 12 -->
-<div class="video-card" data-vid-cat="birthday">
-  <div class="video-container">
-    <video controls controlsList="nodownload" oncontextmenu="return false;" playsinline preload="metadata">
-      <source src="https://raw.githubusercontent.com/ddambodanty-rgb/RAVITEJA-CREATIONS-/main/VID_20261223_010522_624.mp4" type="video/mp4">
-      మీ బ్రౌజర్ ఈ వీడియోను సపోర్ట్ చేయడం లేదు.
-    </video>
-    <img src="https://i.imgibb.co/TDNy8Nhd/Picsart-26-07-19-15-32-16-564.png" alt="RAVITEJA CREATIONS Logo" style="position: absolute; top: 12px; right: 12px; width: 35px; height: auto; z-index: 10; pointer-events: none; border-radius: 6px; opacity: 0.9;">
-  </div>
-  <div class="video-title">RAVITEJA CREATIONS - DEMO 12</div>
-  <div class="video-actions">
-    <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=300&cu=INR" class="video-btn-slim video-pay-btn" data-key="pay300Btn">Pay ₹300</a>
-    <a href="https://wa.me/919618326656?text=Hi%20Raviteja%20Creations%2C%20I%20want%20to%20order%20DEMO%2011%20(Rs.300)" class="video-btn-slim video-wa-btn" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-  </div>
-</div>
+
+        <!-- వీడియో 11 -->
+        <div class="video-card" data-vid-cat="birthday">
+            <div class="video-container">
+                <video controls controlsList="nodownload" oncontextmenu="return false;" playsinline preload="metadata">
+                    <source src="https://raw.githubusercontent.com/ddambodanty-rgb/RAVITEJA-CREATIONS-/main/VID_20261223_010600_198.mp4" type="video/mp4">
+                    మీ బ్రౌజర్ ఈ వీడియోను సపోర్ట్ చేయడం లేదు.
+                </video>
+                <img src="https://i.ibb.co/TDNy8Nhd/Picsart-26-07-19-15-32-16-564.png" alt="RAVITEJA CREATIONS Logo" style="position: absolute; top: 12px; right: 12px; width: 35px; height: auto; z-index: 10; pointer-events: none; border-radius: 6px; opacity: 0.9;">
+            </div>
+            <div class="video-title">RAVITEJA CREATIONS - DEMO 11</div>
+            <div class="video-actions">
+                <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=300&cu=INR" class="video-btn-slim video-pay-btn" data-key="pay300Btn">Pay ₹300</a>
+                <a href="https://wa.me/919618326656?text=Hi%20Raviteja%20Creations%2C%20I%20want%20to%20order%20DEMO%2011%20(Rs.300)" class="video-btn-slim video-wa-btn" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            </div>
+        </div>
+
+        <!-- వీడియో 12 -->
+        <div class="video-card" data-vid-cat="birthday">
+            <div class="video-container">
+                <video controls controlsList="nodownload" oncontextmenu="return false;" playsinline preload="metadata">
+                    <source src="https://raw.githubusercontent.com/ddambodanty-rgb/RAVITEJA-CREATIONS-/main/VID_20261223_010522_624.mp4" type="video/mp4">
+                    మీ బ్రౌజర్ ఈ వీడియోను సపోర్ట్ చేయడం లేదు.
+                </video>
+                <img src="https://i.ibb.co/TDNy8Nhd/Picsart-26-07-19-15-32-16-564.png" alt="RAVITEJA CREATIONS Logo" style="position: absolute; top: 12px; right: 12px; width: 35px; height: auto; z-index: 10; pointer-events: none; border-radius: 6px; opacity: 0.9;">
+            </div>
+            <div class="video-title">RAVITEJA CREATIONS - DEMO 12</div>
+            <div class="video-actions">
+                <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=300&cu=INR" class="video-btn-slim video-pay-btn" data-key="pay300Btn">Pay ₹300</a>
+                <a href="https://wa.me/919618326656?text=Hi%20Raviteja%20Creations%2C%20I%20want%20to%20order%20DEMO%2012%20(Rs.300)" class="video-btn-slim video-wa-btn" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            </div>
+        </div>
+
         <!-- వీడియో 13 -->
-<div class="video-card" data-vid-cat="birthday">
-  <div class="video-container">
-    <video controls controlsList="nodownload" oncontextmenu="return false;" playsinline preload="metadata">
-      <source src="https://raw.githubusercontent.com/ddambodanty-rgb/RAVITEJA-CREATIONS-/main/VID_20261223_010509_626.mp4" type="video/mp4">
-      మీ బ్రౌజర్ ఈ వీడియోను సపోర్ట్ చేయడం లేదు.
-    </video>
-      <img src="https://i.imgibb.co/TDNy8Nhd/Picsart-26-07-19-15-32-16-564.png" alt="RAVITEJA CREATIONS Logo" style="position: absolute; top: 12px; right: 12px; width: 35px; height: auto; z-index: 10; pointer-events: none; border-radius: 6px; opacity: 0.9;">
-  </div>
-  <div class="video-title">RAVITEJA CREATIONS - DEMO 13</div>
-  <div class="video-actions">
-    <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=300&cu=INR" class="video-btn-slim video-pay-btn" data-key="pay300Btn">Pay ₹300</a>
-    <a href="https://wa.me/919618326656?text=Hi%20Raviteja%20Creations%2C%20I%20want%20to%20order%20DEMO%2011%20(Rs.300)" class="video-btn-slim video-wa-btn" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-  </div>
-</div>
-<!-- వీడియో 14 -->
-<div class="video-card" data-vid-cat="birthday">
-  <div class="video-container">
-    <video controls controlsList="nodownload" oncontextmenu="return false;" playsinline preload="metadata">
-      <source src="https://raw.githubusercontent.com/ddambodanty-rgb/RAVITEJA-CREATIONS-/main/VID_20261223_202443_897.mp4" type="video/mp4">
-      మీ బ్రౌజర్ ఈ వీడియోను సపోర్ట్ చేయడం లేదు.
-    </video>
-    <img src="https://i.imgibb.co/TDNy8Nhd/Picsart-26-07-19-15-32-16-564.png" alt="RAVITEJA CREATIONS Logo" style="position: absolute; top: 12px; right: 12px; width: 35px; height: auto; z-index: 10; pointer-events: none; border-radius: 6px; opacity: 0.9;">
-  </div>
-  <div class="video-title">RAVITEJA CREATIONS - DEMO 14</div>
-  <div class="video-actions">
-    <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=300&cu=INR" class="video-btn-slim video-pay-btn" data-key="pay300Btn">Pay ₹300</a>
-    <a href="https://wa.me/919618326656?text=Hi%20Raviteja%20Creations%2C%20I%20want%20to%20order%20DEMO%2011%20(Rs.300)" class="video-btn-slim video-wa-btn" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-  </div>
-</div>
-<!-- వీడియో 15 -->
-<div class="video-card" data-vid-cat="birthday">
-  <div class="video-container">
-    <video controls controlsList="nodownload" oncontextmenu="return false;" playsinline preload="metadata">
-      <source src="https://raw.githubusercontent.com/ddambodanty-rgb/RAVITEJA-CREATIONS-/main/VID_20261223_010415_808.mp4" type="video/mp4">
-      మీ బ్రౌజర్ ఈ వీడియోను సపోర్ట్ చేయడం లేదు.
-    </video>
-    <img src="https://i.imgibb.co/TDNy8Nhd/Picsart-26-07-19-15-32-16-564.png" alt="RAVITEJA CREATIONS Logo" style="position: absolute; top: 12px; right: 12px; width: 35px; height: auto; z-index: 10; pointer-events: none; border-radius: 6px; opacity: 0.9;">
-  </div>
-  <div class="video-title">RAVITEJA CREATIONS - DEMO 15</div>
-  <div class="video-actions">
-    <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=300&cu=INR" class="video-btn-slim video-pay-btn" data-key="pay300Btn">Pay ₹300</a>
-    <a href="https://wa.me/919618326656?text=Hi%20Raviteja%20Creations%2C%20I%20want%20to%20order%20DEMO%2011%20(Rs.300)" class="video-btn-slim video-wa-btn" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-  </div>
-</div>
-    <!-- వీడియో 16 -->
-<div class="video-card" data-vid-cat="birthday">
-  <div class="video-container">
-    <video controls controlsList="nodownload" oncontextmenu="return false;" playsinline preload="metadata">
-      <source src="https://raw.githubusercontent.com/ddambodanty-rgb/RAVITEJA-CREATIONS-/main/VID_20261223_202533_435.mp4" type="video/mp4">
-      మీ బ్రౌజర్ ఈ వీడియోను సపోర్ట్ చేయడం లేదు.
-    </video>
-      <img src="https://i.imgibb.co/TDNy8Nhd/Picsart-26-07-19-15-32-16-564.png" alt="RAVITEJA CREATIONS Logo" style="position: absolute; top: 12px; right: 12px; width: 35px; height: auto; z-index: 10; pointer-events: none; border-radius: 6px; opacity: 0.9;">
-  </div>
-      <div class="video-title">RAVITEJA CREATIONS - DEMO 16</div>
-  <div class="video-actions">
-    <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=300&cu=INR" class="video-btn-slim video-pay-btn" data-key="pay300Btn">Pay ₹300</a>
-    <a href="https://wa.me/919618326656?text=Hi%20Raviteja%20Creations%2C%20I%20want%20to%20order%20DEMO%2011%20(Rs.300)" class="video-btn-slim video-wa-btn" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-  </div>
-</div>
-<!-- వీడియో 17 -->
-<div class="video-card" data-vid-cat="birthday">
-  <div class="video-container">
-    <video controls controlsList="nodownload" oncontextmenu="return false;" playsinline preload="metadata">
-      <source src="https://raw.githubusercontent.com/ddambodanty-rgb/RAVITEJA-CREATIONS-/main/VID_20261223_202600_315.mp4" type="video/mp4">
-      మీ బ్రౌజర్ ఈ వీడియోను సపోర్ట్ చేయడం లేదు.
-    </video>
-   <img src="https://i.imgibb.co/TDNy8Nhd/Picsart-26-07-19-15-32-16-564.png" alt="RAVITEJA CREATIONS Logo" style="position: absolute; top: 12px; right: 12px; width: 35px; height: auto; z-index: 10; pointer-events: none; border-radius: 6px; opacity: 0.9;">
-  </div>
-  <div class="video-title">RAVITEJA CREATIONS - DEMO 17</div>
-  <div class="video-actions">
-    <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=300&cu=INR" class="video-btn-slim video-pay-btn" data-key="pay300Btn">Pay ₹300</a>
-    <a href="https://wa.me/919618326656?text=Hi%20Raviteja%20Creations%2C%20I%20want%20to%20order%20DEMO%2011%20(Rs.300)" class="video-btn-slim video-wa-btn" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-  </div>
-</div>
-<!-- వీడియో 18 -->
-<div class="video-card" data-vid-cat="birthday">
-  <div class="video-container">
-    <video controls controlsList="nodownload" oncontextmenu="return false;" playsinline preload="metadata">
-      <source src="https://raw.githubusercontent.com/ddambodanty-rgb/RAVITEJA-CREATIONS-/main/.mp4" type="video/mp4">
-      మీ బ్రౌజర్ ఈ వీడియోను సపోర్ట్ చేయడం లేదు.
-    </video>
-    <source src="https://raw.githubusercontent.com/ddambodanty-rgb/RAVITEJA-CREATIONS-/main/.mp4" type="video/mp4">
-      మీ బ్రౌజర్ ఈ వీడియోను సపోర్ట్ చేయడం లేదు.
-    </video>
-    <img src="https://i.imgibb.co/TDNy8Nhd/Picsart-26-07-19-15-32-16-564.png" alt="RAVITEJA CREATIONS Logo" style="position: absolute; top: 12px; right: 12px; width: 35px; height: auto; z-index: 10; pointer-events: none; border-radius: 6px; opacity: 0.9;">
-  </div>
-  <div class="video-title">RAVITEJA CREATIONS - DEMO 18</div>
-  <div class="video-actions">
-    <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=300&cu=INR" class="video-btn-slim video-pay-btn" data-key="pay300Btn">Pay ₹300</a>
-    <a href="https://wa.me/919618326656?text=Hi%20Raviteja%20Creations%2C%20I%20want%20to%20order%20DEMO%2011%20(Rs.300)" class="video-btn-slim video-wa-btn" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-  </div>
-</div>
-        
-        
-        
-        
-        
-        
-         
+        <div class="video-card" data-vid-cat="birthday">
+            <div class="video-container">
+                <video controls controlsList="nodownload" oncontextmenu="return false;" playsinline preload="metadata">
+                    <source src="https://raw.githubusercontent.com/ddambodanty-rgb/RAVITEJA-CREATIONS-/main/VID_20261223_010509_626.mp4" type="video/mp4">
+                    మీ బ్రౌజర్ ఈ వీడియోను సపోర్ట్ చేయడం లేదు.
+                </video>
+                <img src="https://i.ibb.co/TDNy8Nhd/Picsart-26-07-19-15-32-16-564.png" alt="RAVITEJA CREATIONS Logo" style="position: absolute; top: 12px; right: 12px; width: 35px; height: auto; z-index: 10; pointer-events: none; border-radius: 6px; opacity: 0.9;">
+            </div>
+            <div class="video-title">RAVITEJA CREATIONS - DEMO 13</div>
+            <div class="video-actions">
+                <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=300&cu=INR" class="video-btn-slim video-pay-btn" data-key="pay300Btn">Pay ₹300</a>
+                <a href="https://wa.me/919618326656?text=Hi%20Raviteja%20Creations%2C%20I%20want%20to%20order%20DEMO%2013%20(Rs.300)" class="video-btn-slim video-wa-btn" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            </div>
+        </div>
+
+        <!-- వీడియో 14 -->
+        <div class="video-card" data-vid-cat="birthday">
+            <div class="video-container">
+                <video controls controlsList="nodownload" oncontextmenu="return false;" playsinline preload="metadata">
+                    <source src="https://raw.githubusercontent.com/ddambodanty-rgb/RAVITEJA-CREATIONS-/main/VID_20261223_202443_897.mp4" type="video/mp4">
+                    మీ బ్రౌజర్ ఈ వీడియోను సపోర్ట్ చేయడం లేదు.
+                </video>
+                <img src="https://i.ibb.co/TDNy8Nhd/Picsart-26-07-19-15-32-16-564.png" alt="RAVITEJA CREATIONS Logo" style="position: absolute; top: 12px; right: 12px; width: 35px; height: auto; z-index: 10; pointer-events: none; border-radius: 6px; opacity: 0.9;">
+            </div>
+            <div class="video-title">RAVITEJA CREATIONS - DEMO 14</div>
+            <div class="video-actions">
+                <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=300&cu=INR" class="video-btn-slim video-pay-btn" data-key="pay300Btn">Pay ₹300</a>
+                <a href="https://wa.me/919618326656?text=Hi%20Raviteja%20Creations%2C%20I%20want%20to%20order%20DEMO%2014%20(Rs.300)" class="video-btn-slim video-wa-btn" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            </div>
+        </div>
+
+        <!-- వీడియో 15 -->
+        <div class="video-card" data-vid-cat="birthday">
+            <div class="video-container">
+                <video controls controlsList="nodownload" oncontextmenu="return false;" playsinline preload="metadata">
+                    <source src="https://raw.githubusercontent.com/ddambodanty-rgb/RAVITEJA-CREATIONS-/main/VID_20261223_010415_808.mp4" type="video/mp4">
+                    మీ బ్రౌజర్ ఈ వీడియోను సపోర్ట్ చేయడం లేదు.
+                </video>
+                <img src="https://i.ibb.co/TDNy8Nhd/Picsart-26-07-19-15-32-16-564.png" alt="RAVITEJA CREATIONS Logo" style="position: absolute; top: 12px; right: 12px; width: 35px; height: auto; z-index: 10; pointer-events: none; border-radius: 6px; opacity: 0.9;">
+            </div>
+            <div class="video-title">RAVITEJA CREATIONS - DEMO 15</div>
+            <div class="video-actions">
+                <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=300&cu=INR" class="video-btn-slim video-pay-btn" data-key="pay300Btn">Pay ₹300</a>
+                <a href="https://wa.me/919618326656?text=Hi%20Raviteja%20Creations%2C%20I%20want%20to%20order%20DEMO%2015%20(Rs.300)" class="video-btn-slim video-wa-btn" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            </div>
+        </div>
+
+        <!-- వీడియో 16 -->
+        <div class="video-card" data-vid-cat="birthday">
+            <div class="video-container">
+                <video controls controlsList="nodownload" oncontextmenu="return false;" playsinline preload="metadata">
+                    <source src="https://raw.githubusercontent.com/ddambodanty-rgb/RAVITEJA-CREATIONS-/main/VID_20261223_202533_435.mp4" type="video/mp4">
+                    మీ బ్రౌజర్ ఈ వీడియోను సపోర్ట్ చేయడం లేదు.
+                </video>
+                <img src="https://i.ibb.co/TDNy8Nhd/Picsart-26-07-19-15-32-16-564.png" alt="RAVITEJA CREATIONS Logo" style="position: absolute; top: 12px; right: 12px; width: 35px; height: auto; z-index: 10; pointer-events: none; border-radius: 6px; opacity: 0.9;">
+            </div>
+            <div class="video-title">RAVITEJA CREATIONS - DEMO 16</div>
+            <div class="video-actions">
+                <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=300&cu=INR" class="video-btn-slim video-pay-btn" data-key="pay300Btn">Pay ₹300</a>
+                <a href="https://wa.me/919618326656?text=Hi%20Raviteja%20Creations%2C%20I%20want%20to%20order%20DEMO%2016%20(Rs.300)" class="video-btn-slim video-wa-btn" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            </div>
+        </div>
+
+        <!-- వీడియో 17 -->
+        <div class="video-card" data-vid-cat="birthday">
+            <div class="video-container">
+                <video controls controlsList="nodownload" oncontextmenu="return false;" playsinline preload="metadata">
+                    <source src="https://raw.githubusercontent.com/ddambodanty-rgb/RAVITEJA-CREATIONS-/main/VID_20261223_202600_315.mp4" type="video/mp4">
+                    మీ బ్రౌజర్ ఈ వీడియోను సపోర్ట్ చేయడం లేదు.
+                </video>
+                <img src="https://i.ibb.co/TDNy8Nhd/Picsart-26-07-19-15-32-16-564.png" alt="RAVITEJA CREATIONS Logo" style="position: absolute; top: 12px; right: 12px; width: 35px; height: auto; z-index: 10; pointer-events: none; border-radius: 6px; opacity: 0.9;">
+            </div>
+            <div class="video-title">RAVITEJA CREATIONS - DEMO 17</div>
+            <div class="video-actions">
+                <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=300&cu=INR" class="video-btn-slim video-pay-btn" data-key="pay300Btn">Pay ₹300</a>
+                <a href="https://wa.me/919618326656?text=Hi%20Raviteja%20Creations%2C%20I%20want%20to%20order%20DEMO%2017%20(Rs.300)" class="video-btn-slim video-wa-btn" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            </div>
+        </div>
+
+        <!-- వీడియో 18 -->
+        <div class="video-card" data-vid-cat="birthday">
+            <div class="video-container">
+                <video controls controlsList="nodownload" oncontextmenu="return false;" playsinline preload="metadata">
+                    <source src="https://raw.githubusercontent.com/ddambodanty-rgb/RAVITEJA-CREATIONS-/main/.mp4" type="video/mp4">
+                    మీ బ్రౌజర్ ఈ వీడియోను సపోర్ట్ చేయడం లేదు.
+                </video>
+                <img src="https://i.ibb.co/TDNy8Nhd/Picsart-26-07-19-15-32-16-564.png" alt="RAVITEJA CREATIONS Logo" style="position: absolute; top: 12px; right: 12px; width: 35px; height: auto; z-index: 10; pointer-events: none; border-radius: 6px; opacity: 0.9;">
+            </div>
+            <div class="video-title">RAVITEJA CREATIONS - DEMO 18</div>
+            <div class="video-actions">
+                <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=300&cu=INR" class="video-btn-slim video-pay-btn" data-key="pay300Btn">Pay ₹300</a>
+                <a href="https://wa.me/919618326656?text=Hi%20Raviteja%20Creations%2C%20I%20want%20to%20order%20DEMO%2018%20(Rs.300)" class="video-btn-slim video-wa-btn" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            </div>
+        </div>
     </div>
 </section>
 
-<section id="demos-section" class="section">
+    <section id="demos-section" class="section">
     <div class="section-title" data-key="allDemosTitle">All Demo Posters (Click to View & Pay)</div>
     <div class="filter-bar">
         <button type="button" class="filter-btn active" data-cat="all">All</button>
@@ -682,7 +651,7 @@
         <img src="https://res.cloudinary.com/pksjgjwv/image/upload/f_auto,q_auto/107436" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
         <img src="https://res.cloudinary.com/pksjgjwv/image/upload/f_auto,q_auto/107437" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
         <img src="https://res.cloudinary.com/pksjgjwv/image/upload/f_auto,q_auto/107438" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-        <img src="https://res.cloudinary.com/pksjgjwv/image/upload/f_auto,q_auto/107439" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount=200">
+        <img src="https://res.cloudinary.com/pksjgjwv/image/upload/f_auto,q_auto/107439" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
         <img src="https://i.ibb.co/9mxVBZMK/IMG-20261008-121707.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
         <img src="https://i.ibb.co/3HqvCvc/IMG-20261008-121555.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
         <img src="https://i.ibb.co/2Y7CHnQz/IMG-20261008-121518.jpg" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
@@ -739,27 +708,27 @@
         <h3 data-key="pkgBronzeTitle">Bronze Plan</h3>
         <p data-key="pkgBronzeDesc">30 సెకన్ల వీడియో లేదా పోస్టర్ డిజైన్.</p>
         <div class="price">₹399</div>
-        <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=399&cu=INR" class="pay-btn" data-key="pay400">Pay ₹399 via PhonePe</a>
+        <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=399&cu=INR" class="pay-btn" data-key="pay399">Pay ₹399 via PhonePe</a>
     </div>
     <div class="card">
         <span class="badge" data-key="badgePopular">Popular</span>
         <h3 data-key="pkgSilverTitle">Silver Plan</h3>
         <p data-key="pkgSilverDesc">నెలవారీ సబ్‌స్క్రిప్షన్ ప్లాన్.</p>
         <div class="price">₹799</div>
-        <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=799&cu=INR" class="pay-btn" data-key="pay800">Pay ₹799 via PhonePe</a>
+        <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=799&cu=INR" class="pay-btn" data-key="pay799">Pay ₹799 via PhonePe</a>
     </div>
     <div class="card">
         <h3 data-key="pkgGoldTitle">Gold Plan</h3>
         <p data-key="pkgGoldDesc">అడ్వాన్స్డ్ వీడియో ఎడిటింగ్ & ప్రీమియం డిజైన్స్.</p>
         <div class="price">₹1499</div>
-        <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=1499&cu=INR" class="pay-btn" data-key="pay1500">Pay ₹1499 via PhonePe</a>
+        <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=1499&cu=INR" class="pay-btn" data-key="pay1499">Pay ₹1499 via PhonePe</a>
     </div>
     <div class="card">
         <span class="badge">VIP</span>
         <h3 data-key="pkgDiamondTitle">Diamond Plan</h3>
         <p data-key="pkgDiamondDesc">పూర్తి స్థాయి కమర్షియల్ వీడియోలు & అపరిమితమైన సర్వీస్.</p>
         <div class="price">₹2499</div>
-        <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=2499&cu=INR" class="pay-btn" data-key="pay2500">Pay ₹2499 via PhonePe</a>
+        <a href="upi://pay?pa=9618326656-2@axl&pn=RavitejaCreations&am=2499&cu=INR" class="pay-btn" data-key="pay2499">Pay ₹2499 via PhonePe</a>
     </div>
 </section>
 
@@ -875,7 +844,7 @@
             pay1199: "PhonePe ద్వారా ₹1199 చెల్లించండి",
             pay1499: "PhonePe ద్వారా ₹1499 చెల్లించండి",
             pay2499: "PhonePe ద్వారా ₹2499 చెల్లించండి",
-            pay299Btn: "Pay ₹299",
+            pay300Btn: "Pay ₹300",
             waBtn: "WhatsApp"
         },
         en: {
@@ -916,7 +885,7 @@
             pay1199: "Pay ₹1199 via PhonePe",
             pay1499: "Pay ₹1499 via PhonePe",
             pay2499: "Pay ₹2499 via PhonePe",
-            pay299Btn: "Pay ₹299",
+            pay300Btn: "Pay ₹300",
             waBtn: "WhatsApp"
         }
     };
@@ -984,16 +953,14 @@
     const modalShareBtn = document.getElementById('modalShareBtn');
 
     document.querySelectorAll('.poster-grid img').forEach(img => {
-                img.setAttribute('tabindex', '0');
+        img.setAttribute('tabindex', '0');
         img.style.cursor = 'pointer';
         img.addEventListener('keydown', (e) => {
             if (e.key === 'Enter' || e.key === ' ') {
                 e.preventDefault();
                 img.click();
             }
-        
-
-        });  
+        });
         img.addEventListener('click', () => {
             const price = img.getAttribute('data-price') || '₹499';
             const amount = img.getAttribute('data-amount') || '499';
