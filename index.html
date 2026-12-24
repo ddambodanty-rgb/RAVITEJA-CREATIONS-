@@ -722,9 +722,9 @@
         
     </div>
     <div class="poster-grid">
-        <img src="https://res.cloudinary.com/pksjgjwv/image/upload/f_auto,q_auto/107215" alt="Demo Poster" loading="lazy" data-cat="poster>boys" data-price="₹199" data-amount="200">
-        <img src="https://res.cloudinary.com/pksjgjwv/image/upload/f_auto,q_auto/107054" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
-        <img src="https://res.cloudinary.com/pksjgjwv/image/upload/f_auto,q_auto/107424" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
+        <img src="https://res.cloudinary.com/pksjgjwv/image/upload/f_auto,q_auto/107215" alt="Demo Poster" loading="lazy" data-cat="poster girls" data-price="₹199" data-amount="200">
+        <img src="https://res.cloudinary.com/pksjgjwv/image/upload/f_auto,q_auto/107054" alt="Demo Poster" loading="lazy" data-cat="poster girls" data-price="₹199" data-amount="200">
+        <img src="https://res.cloudinary.com/pksjgjwv/image/upload/f_auto,q_auto/107424" alt="Demo Poster" loading="lazy" data-cat="poster girls" data-price="₹199" data-amount="200">
         <img src="https://res.cloudinary.com/pksjgjwv/image/upload/f_auto,q_auto/107425" alt="Demo Poster" loading="lazy" data-cat="poster" data-price="₹199" data-amount="200">
         <img src="https://res.cloudinary.com/pksjgjwv/image/upload/f_auto,q_auto/107427" alt="Demo Edit" loading="lazy" data-cat="vfx" data-price="₹199" data-amount="200">
         <img src="https://res.cloudinary.com/pksjgjwv/image/upload/f_auto,q_auto/107428" alt="Demo Edit" loading="lazy" data-cat="vfx" data-price="₹199" data-amount="200">
@@ -1018,16 +1018,18 @@
         });
     });
 
-    document.querySelectorAll('#demos-section .filter-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-            const category = btn.getAttribute('data-cat');
-            document.querySelectorAll('#demos-section .filter-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            document.querySelectorAll('#demos-section .poster-grid img').forEach(img => {
-                img.classList.toggle('hidden-item', category !== 'all' && img.getAttribute('data-cat') !== category);
-            });
-        });
-    });
+     document.querySelectorAll('#demos-section .filter-btn').forEach(btn => {
+     btn.addEventListener('click', () => {
+         const category = btn.getAttribute('data-cat');
+         document.querySelectorAll('#demos-section .filter-btn').forEach(b => b.classList.remove('active'));
+         btn.classList.add('active');
+         document.querySelectorAll('#demos-section .poster-grid img').forEach(img => {
+             const cats = (img.getAttribute('data-cat') || '').toLowerCase();
+             img.classList.toggle('hidden-item', category !== 'all' && !cats.includes(category.toLowerCase()));
+         });
+     });
+ });
+    
 
     const modal = document.getElementById('posterModal');
     const closeModalBtn = document.getElementById('closeModalBtn');
