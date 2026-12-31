@@ -117,16 +117,23 @@
 
         /* Top Nav Bar integrated in Header */
         nav.top-nav {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 8px;
-            margin-top: 12px;
-            padding: 4px 2px 2px;
-            overflow-x: auto;
-            scrollbar-width: none;
-            -ms-overflow-style: none;
-        }
+    display: flex;
+    justify-content: flex-start; /* మొబైల్‌లో Home బటన్ కట్ అవ్వకుండా */
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    padding: 4px 8px 2px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+@media (min-width: 768px) {
+    nav.top-nav {
+        justify-content: center; /* డెస్క్‌టాప్‌లో మధ్యలోకి */
+    }
+}
+        
         nav.top-nav::-webkit-scrollbar { display: none; }
 
         .nav-btn {
