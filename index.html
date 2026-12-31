@@ -1631,16 +1631,13 @@ nav.top-nav {
         slideIndex = (index + slides.length) % slides.length;
         track.style.transform = `translateX(-${slideIndex * 100}%)`;
 
-        slides.forEach((slide, i) => {
-            const vid = slide.querySelector('video');
-            if (vid) {
-                if (i === slideIndex) {
-                    vid.play().catch(() => {});
-                } else {
-                    vid.pause();
-                }
-            }
-        });
+            slides.forEach((slide, i) => {
+        const vid = slide.querySelector('video');
+        if (vid) {
+            vid.pause();
+        }
+    });
+    
 
         if (dotsContainer) {
             Array.from(dotsContainer.children).forEach((dot, i) => {
